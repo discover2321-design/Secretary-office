@@ -1,0 +1,6 @@
+# GitHub Pages에 올릴 파일은 index.html, dashboard.json, office-bg.png 세 개입니다.
+*
+!.gitignore
+!index.html
+!dashboard.json
+!office-bg.png
