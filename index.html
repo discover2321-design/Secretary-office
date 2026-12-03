@@ -1768,16 +1768,16 @@ body.no-motion .pin::before{animation:none}
       setTimeout(function(){ try{ ac.abort(); }catch(e){} }, 8000);
     }
     function oldRules(){
-      return fetch(FIREBASE_CONFIG.databaseURL + "/messages.json?limitToLast=1", { cache: "no-store" })
+      return fetch(FIREBASE_CONFIG.databaseURL + "/messages.json", { cache: "no-store" })
         .then(function(r){ return r.status === 200 ? "unmigrated" : "denied"; })
         .catch(function(){ return "offline"; });
     }
-    return fetch(roomBase(rid) + ".json?limitToLast=1", opt).then(function(r){
+    return fetch(roomBase(rid) + ".json", opt).then(function(r){
       if(r.status === 200) return "ok";
-      if(r.status === 401 || r.status === 403) return oldRules();
+      if(r.status === 401 || r.status === 403 || r.status === 400) return oldRules();
       return "offline";
     }).catch(function(){
-      return fetch(FIREBASE_CONFIG.databaseURL + "/messages.json?limitToLast=1", { cache: "no-store" })
+      return fetch(FIREBASE_CONFIG.databaseURL + "/messages.json", { cache: "no-store" })
         .then(function(r){ return r.status === 200 ? "unmigrated" : "offline"; })
         .catch(function(){ return "offline"; });
     });
@@ -2477,7 +2477,7 @@ body.no-motion .pin::before{animation:none}
       var code = (err && err.code) || "error";
       chatSetConn("off", "권한 오류");
       if(code === "PERMISSION_DENIED"){
-        chatSetHint("🔐 새 비밀 방이 아직 Firebase 규칙에 열려 있지 않아요. 새 규칙을 게시하면 바로 연결됩니다. (" + code + ")");
+        chatSetHint("🔐 이 비밀 방이 아직 Firebase 규칙에 열려 있지 않아요. 새 규칙을 게시하면 바로 연결됩니다. (초대 코드가 맞는지도 한 번 확인해 주세요 · " + code + ")");
       } else {
         chatSetHint("채팅 기록을 읽지 못했어요. (" + code + ")");
       }
