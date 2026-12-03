@@ -17,6 +17,10 @@
     var t = (s === "light" || s === "dark") ? s : "light";
     document.documentElement.setAttribute("data-theme", t);
   }catch(e){}
+  /* 🔒 초대 코드로 한 번 열기 전에는 방을 보여 주지 않습니다 (코드·roomId는 이 파일에 없음) */
+  try{
+    if(!localStorage.getItem("secretary-office.v2.roomId")) document.documentElement.className += " locked";
+  }catch(e){ document.documentElement.className += " locked"; }
 })();
 </script>
 <style>
@@ -147,13 +151,17 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webki
 }
 .live i{width:6px;height:6px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 3px var(--mint-soft);animation:blip 2.2s ease-in-out infinite}
 @keyframes blip{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.82)}}
+.hd-acts{display:flex;align-items:center;gap:7px;margin-left:auto;flex:0 0 auto}
 .theme-btn{
-  margin-left:auto;flex:0 0 auto;width:38px;height:38px;border-radius:12px;
+  flex:0 0 auto;width:38px;height:38px;border-radius:12px;
   border:1px solid var(--line);background:var(--surface);
   display:grid;place-items:center;font-size:15px;line-height:1;
-  box-shadow:var(--shadow-sm);transition:transform .16s ease,background .2s;
+  box-shadow:var(--shadow-sm);transition:transform .16s ease,background .2s,color .2s,border-color .2s;
 }
 .theme-btn:active{transform:scale(.93)}
+.lock-btn span{display:inline-block;transition:transform .2s ease}
+.lock-btn.armed{background:var(--coral-soft);border-color:var(--coral-2);color:var(--coral)}
+.lock-btn.armed span{transform:rotate(-12deg)}
 
 /* ============ tabs ============ */
 .tabs{
@@ -763,6 +771,76 @@ body.sheet-open .sheet{transform:translateY(0)}
 .sheet .go:active{transform:scale(.98)}
 .sheet .go[hidden]{display:none}
 
+/* ============ 🔒 비공개 잠금 (v2) ============ */
+html.locked .wrap{display:none}
+html.locked{overflow:hidden}
+#lockScreen{
+  display:none;position:fixed;inset:0;z-index:900;overflow:auto;
+  padding:26px 18px calc(26px + env(safe-area-inset-bottom));
+  align-items:center;justify-content:center;
+  background:
+    radial-gradient(520px 300px at 84% -6%, rgba(255,214,222,.66), transparent 70%),
+    radial-gradient(560px 340px at 10% 104%, rgba(196,232,255,.62), transparent 72%),
+    radial-gradient(420px 260px at 50% 46%, rgba(255,246,226,.9), transparent 74%),
+    var(--bg);
+}
+html.locked #lockScreen{display:flex}
+html[data-theme="dark"] #lockScreen{
+  background:
+    radial-gradient(560px 320px at 84% -6%, rgba(120,60,70,.34), transparent 70%),
+    radial-gradient(560px 340px at 10% 104%, rgba(40,70,110,.34), transparent 72%),
+    var(--bg);
+}
+.lock-card{
+  width:100%;max-width:392px;margin:auto;
+  background:var(--surface);border:1px solid var(--line);border-radius:28px;
+  box-shadow:0 34px 70px -38px rgba(20,26,36,.62);
+  padding:26px 21px 19px;text-align:center;
+}
+.lock-seal{
+  width:76px;height:76px;margin:0 auto 14px;border-radius:26px;
+  display:grid;place-items:center;font-size:33px;line-height:1;
+  background:linear-gradient(150deg,#ffe3e6 0%,#fff3dc 48%,#dcf6ea 100%);
+  border:1px solid #fff;box-shadow:0 14px 26px -18px rgba(20,26,36,.55), inset 0 1px 0 #fff;
+}
+html[data-theme="dark"] .lock-seal{
+  background:linear-gradient(150deg,rgba(255,150,160,.26),rgba(255,214,150,.2),rgba(120,220,180,.22));
+  border-color:rgba(255,255,255,.1);
+}
+.lock-eyebrow{
+  display:inline-block;font-size:9.5px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;
+  color:var(--text-2);background:var(--surface-3);border-radius:999px;padding:5px 10px;
+}
+.lock-card h1{font-size:20px;font-weight:800;letter-spacing:-.7px;margin-top:11px;line-height:1.3}
+.lock-sub{font-size:12.5px;color:var(--muted);margin-top:6px;line-height:1.6}
+.lock-form{margin-top:16px}
+.lock-form input{
+  width:100%;font:inherit;font-size:15px;font-weight:700;letter-spacing:.5px;text-align:center;
+  color:var(--text);background:var(--surface-2);border:1px solid var(--line-2);border-radius:14px;
+  padding:13px 12px;outline:none;transition:border-color .18s,box-shadow .18s;-webkit-appearance:none;
+}
+.lock-form input::placeholder{color:var(--muted-2);font-weight:600;letter-spacing:.2px}
+.lock-form input:focus{border-color:var(--coral-2);box-shadow:0 0 0 3px rgba(255,106,90,.16)}
+.lock-form button{
+  width:100%;margin-top:9px;padding:14px 12px;border-radius:14px;
+  background:var(--coral);color:#fff;font-size:14.5px;font-weight:800;letter-spacing:-.2px;
+  box-shadow:0 12px 24px -16px rgba(239,74,60,.9);transition:transform .16s ease,opacity .2s;
+}
+.lock-form button:active{transform:scale(.985)}
+.lock-form button[disabled]{opacity:.55}
+.lock-msg{
+  margin-top:11px;font-size:11.5px;font-weight:700;line-height:1.55;border-radius:12px;
+  padding:9px 11px;color:var(--mint);background:var(--mint-soft);text-align:left;
+}
+.lock-msg.bad{color:var(--coral);background:var(--coral-soft)}
+.lock-msg.warn{color:var(--gold);background:var(--gold-soft)}
+.lock-msg[hidden]{display:none}
+.lock-foot{margin-top:14px;padding-top:13px;border-top:1px dashed var(--line-2)}
+.lock-foot button{font-size:11.5px;font-weight:700;color:var(--muted);text-decoration:underline;text-underline-offset:3px}
+.lock-foot p{font-size:11px;color:var(--muted);line-height:1.65;margin-top:8px;background:var(--surface-2);border-radius:12px;padding:10px 11px;text-align:left}
+.lock-foot p[hidden]{display:none}
+.lock-note{font-size:10.5px;color:var(--muted-2);margin-top:13px;letter-spacing:-.1px;line-height:1.55}
+
 /* motion off */
 body.no-motion .pin::before{animation:none}
 
@@ -797,6 +875,30 @@ body.no-motion .pin::before{animation:none}
 </style>
 </head>
 <body>
+
+<!-- 🔒 초대 코드 잠금 화면 (코드를 넣기 전에는 이 화면만 보입니다) -->
+<div id="lockScreen" role="dialog" aria-modal="true" aria-labelledby="lockTitle" aria-describedby="lockSub" aria-hidden="true">
+  <div class="lock-card">
+    <div class="lock-seal" aria-hidden="true">🔒</div>
+    <span class="lock-eyebrow">Private office</span>
+    <h1 id="lockTitle">비공개 합동 비서실</h1>
+    <p class="lock-sub" id="lockSub">초대 코드(비밀번호)를 입력하세요</p>
+    <form class="lock-form" id="lockForm" autocomplete="off" novalidate>
+      <label class="sr" for="lockCode">초대 코드</label>
+      <input id="lockCode" name="lockCode" type="text" inputmode="text" spellcheck="false"
+             autocapitalize="off" autocorrect="off" autocomplete="off"
+             placeholder="초대 코드를 입력하세요" maxlength="40">
+      <button id="lockGo" type="submit">들어가기</button>
+    </form>
+    <p class="lock-msg" id="lockMsg" role="status" aria-live="polite" hidden></p>
+    <div class="lock-foot">
+      <button type="button" id="lockHelpBtn" aria-expanded="false" aria-controls="lockHelp">코드를 잊었어요</button>
+      <p id="lockHelp" hidden>초대 코드는 규리에게 “비서실 초대 코드”라고 물어보세요. 코드는 이 화면이나 저장소에 적혀 있지 않고, 맞는 코드로만 방이 열립니다.</p>
+    </div>
+    <p class="lock-note">🔐 한 번 열면 이 기기에만 기억해요 · 위쪽 <b>🔒</b> 버튼으로 다시 잠글 수 있어요</p>
+  </div>
+</div>
+
 <div class="wrap">
 
   <header class="hd">
@@ -808,7 +910,10 @@ body.no-motion .pin::before{animation:none}
       </div>
       <p>하루를 함께 정리하는 방</p>
     </div>
-    <button class="theme-btn" id="themeBtn" type="button" aria-label="밤 모드로 바꾸기" aria-pressed="false"><span id="themeIcon">🌙</span></button>
+    <div class="hd-acts">
+      <button class="theme-btn lock-btn" id="lockBtn" type="button" aria-label="비서실 잠그기 (한 번 더 누르면 잠깁니다)" title="잠그기"><span id="lockIcon">🔒</span></button>
+      <button class="theme-btn" id="themeBtn" type="button" aria-label="밤 모드로 바꾸기" aria-pressed="false"><span id="themeIcon">🌙</span></button>
+    </div>
   </header>
 
   <nav class="tabs" id="tabs" aria-label="비서실 메뉴">
@@ -994,7 +1099,7 @@ body.no-motion .pin::before{animation:none}
       </div>
 
       <p class="chat-hint" id="chatHint" hidden></p>
-      <p class="chat-note">🔒 공개 웹앱 기반 실시간 채팅방이라 연락처·주소·금융·건강 등 민감 정보는 입력하지 마세요. 이 방은 링크를 아는 사람이면 읽을 수 있어요. 말풍선의 <b>↩ 답장</b>·<b>📌 공지</b> 버튼으로 인용과 공지를 쓸 수 있어요.</p>
+      <p class="chat-note">🔒 초대 코드로만 열리는 비밀 방이에요. 그래도 연락처·주소·금융·건강 등 민감 정보는 남기지 마세요. 방 주소는 초대한 비서에게만 보내 주세요. 말풍선의 <b>↩ 답장</b>·<b>📌 공지</b> 버튼으로 인용과 공지를 쓸 수 있어요.</p>
 
     </div>
   </section>
@@ -1364,7 +1469,7 @@ body.no-motion .pin::before{animation:none}
       "말풍선 이름 옆에 부장·과장·사원 배지가 붙어 누가 어떤 자리인지 바로 보여요.",
       "오른쪽 위 🔍 크게 보기를 누르면 방이 화면을 꽉 채워요.",
       "@규리 @민초 @Cue처럼 부르면 이름이 파랗게 표시돼요.",
-      "공개 웹앱이라 민감한 정보는 남기지 말아 주세요."
+      "비밀 방이라도 민감한 정보는 남기지 말아 주세요."
     ]}
   };
   var curKey = "red", curIdx = 0;
@@ -1527,11 +1632,11 @@ body.no-motion .pin::before{animation:none}
       ic: "💬", tone: "mint", title: "합동 채팅방", sub: "실시간 · 부장 · 과장 · 사원 5인 · 대표님",
       go: "chat", goLabel: "채팅방 열기",
       lines: [
-        "링크를 아는 사람이면 같은 방에서 실시간으로 이야기해요",
+        "초대받은 비서만 같은 방에서 실시간으로 이야기해요",
         "발신자 칩으로 사장님·규리·민초·Cue·손님을 골라 보내요",
         "말풍선 이름 옆에 부장·과장·사원 배지가 붙어요",
         "🔍 크게 보기를 누르면 화면을 꽉 채워 읽을 수 있어요",
-        "공개 웹앱이라 연락처·주소·금융·건강 정보는 넣지 않습니다"
+        "초대 코드로만 열리고, 방 주소는 이 기기에만 기억합니다"
       ]
     }
   };
@@ -1604,6 +1709,172 @@ body.no-motion .pin::before{animation:none}
   };
   var CHAT_MAX = 500;
   var SITE_URL = "https://discover2321-design.github.io/Secretary-office/";
+
+  /* ---------- 🔒 비공개 잠금 (v2) — 코드 → SHA-256 → roomId ----------
+     초대 코드와 roomId는 이 HTML 어디에도 적혀 있지 않습니다.
+     코드를 넣으면 브라우저에서 roomId를 계산해 rooms/<roomId>/messages 에 붙습니다.
+     localStorage 키는 secretary-office.v2.roomId 하나입니다.
+  ------------------------------------------------------------------- */
+  var ROOM_STORE = "secretary-office.v2.roomId";
+  var ROOM_SALT = "secretary-office-v1:";
+  var activeRoomId = "";
+  var lockScreen = $("#lockScreen"), lockForm = $("#lockForm"), lockCode = $("#lockCode");
+  var lockGo = $("#lockGo"), lockMsg = $("#lockMsg"), lockBtn = $("#lockBtn"), lockIcon = $("#lockIcon");
+  var lockHelpBtn = $("#lockHelpBtn"), lockHelp = $("#lockHelp");
+  var lockBusy = false, lockArmedAt = 0, lockArmedTimer = null;
+
+  function bytesToHex(buf){
+    var b = new Uint8Array(buf), out = "", i;
+    for(i = 0; i < b.length; i++) out += (b[i] < 16 ? "0" : "") + b[i].toString(16);
+    return out;
+  }
+  function sha256Hex(str){
+    if(!(window.crypto && crypto.subtle && crypto.subtle.digest) || !window.TextEncoder){
+      return Promise.reject(new Error("crypto-unavailable"));
+    }
+    return crypto.subtle.digest("SHA-256", new TextEncoder().encode(str)).then(bytesToHex);
+  }
+  function roomIdFor(code){
+    return sha256Hex(ROOM_SALT + code).then(function(hex){ return "room_" + hex.slice(0, 24); });
+  }
+  function roomBase(rid){
+    return FIREBASE_CONFIG.databaseURL + "/rooms/" + encodeURIComponent(rid) + "/messages";
+  }
+  function lockTell(text, kind){
+    if(!lockMsg) return;
+    if(!text){ lockMsg.hidden = true; lockMsg.textContent = ""; lockMsg.className = "lock-msg"; return; }
+    lockMsg.hidden = false;
+    lockMsg.textContent = text;
+    lockMsg.className = "lock-msg" + (kind ? " " + kind : "");
+  }
+  function lockShow(){
+    document.documentElement.classList.add("locked");
+    if(lockScreen) lockScreen.removeAttribute("aria-hidden");
+    if(lockCode) lockCode.value = "";
+    setTimeout(function(){ try{ if(lockCode) lockCode.focus(); }catch(e){} }, 80);
+  }
+  function lockHide(){
+    document.documentElement.classList.remove("locked");
+    if(lockScreen) lockScreen.setAttribute("aria-hidden", "true");
+    lockTell("");
+  }
+  /* 불러오기: 방이 열려 있는지 확인 ( 200 = 열림 / 옛 규칙 / 거절 / 오프라인 ) */
+  function verifyRoom(rid){
+    var opt = { cache: "no-store" };
+    if(window.AbortController){
+      var ac = new AbortController();
+      opt.signal = ac.signal;
+      setTimeout(function(){ try{ ac.abort(); }catch(e){} }, 8000);
+    }
+    function oldRules(){
+      return fetch(FIREBASE_CONFIG.databaseURL + "/messages.json?limitToLast=1", { cache: "no-store" })
+        .then(function(r){ return r.status === 200 ? "unmigrated" : "denied"; })
+        .catch(function(){ return "offline"; });
+    }
+    return fetch(roomBase(rid) + ".json?limitToLast=1", opt).then(function(r){
+      if(r.status === 200) return "ok";
+      if(r.status === 401 || r.status === 403) return oldRules();
+      return "offline";
+    }).catch(function(){
+      return fetch(FIREBASE_CONFIG.databaseURL + "/messages.json?limitToLast=1", { cache: "no-store" })
+        .then(function(r){ return r.status === 200 ? "unmigrated" : "offline"; })
+        .catch(function(){ return "offline"; });
+    });
+  }
+  function chatKick(){
+    if(!activeRoomId) return;
+    var n = 0;
+    var t = setInterval(function(){
+      n++;
+      if(chatReady || !activeRoomId || n > 60){ clearInterval(t); return; }
+      try{ chatInitFirebase(); }catch(e){}
+    }, 400);
+    try{ chatInitFirebase(); }catch(e){}
+  }
+  function afterUnlock(note){
+    if(note) chatSetHint(note);
+    chatKick();
+    if(chatInvitePre && activeRoomId) chatInvitePre.textContent = buildInvite();
+  }
+  function lockOpen(rid, note){
+    activeRoomId = rid;
+    try{ localStorage.setItem(ROOM_STORE, rid); }catch(e){}
+    lockHide();
+    afterUnlock(note);
+  }
+  /* 다시 잠그기 — 저장된 코드를 지우고 새로고침 (화면에 남은 대화도 함께 사라짐) */
+  function lockNow(){
+    try{ localStorage.removeItem(ROOM_STORE); }catch(e){}
+    activeRoomId = "";
+    location.reload();
+  }
+  function lockSubmit(e){
+    if(e) e.preventDefault();
+    if(lockBusy) return;
+    var code = "";
+    try{ code = (lockCode.value || "").replace(/^[ \t\n\r]+|[ \t\n\r]+$/g, ""); }catch(err){}
+    if(!code){ lockTell("초대 코드를 입력해 주세요.", "bad"); return; }
+    lockBusy = true;
+    if(lockGo){ lockGo.disabled = true; lockGo.textContent = "확인 중…"; }
+    lockTell("코드를 확인하고 있어요…", "");
+    roomIdFor(code).then(function(rid){
+      return verifyRoom(rid).then(function(state){ return { rid: rid, state: state }; });
+    }).then(function(res){
+      lockBusy = false;
+      if(lockGo){ lockGo.disabled = false; lockGo.textContent = "들어가기"; }
+      if(res.state === "ok"){ lockOpen(res.rid, ""); return; }
+      if(res.state === "denied"){
+        lockTell("코드가 맞지 않아요. 다시 확인해 주세요.", "bad");
+        try{ lockCode.select(); }catch(err){}
+        return;
+      }
+      if(res.state === "unmigrated"){
+        lockOpen(res.rid, "🔐 아직 Firebase 보안 규칙이 이전 전이에요. 새 규칙을 게시하면 이 방만 열립니다.");
+        return;
+      }
+      if(res.state === "offline"){
+        lockOpen(res.rid, "📴 오프라인이라 코드를 확인하지 못했어요. 연결되면 채팅이 다시 붙습니다.");
+        return;
+      }
+      lockTell("확인하지 못했어요. 잠시 뒤 다시 시도해 주세요.", "bad");
+    }).catch(function(err){
+      lockBusy = false;
+      if(lockGo){ lockGo.disabled = false; lockGo.textContent = "들어가기"; }
+      if(String(err && err.message) === "crypto-unavailable"){
+        lockTell("이 브라우저에서는 잠금 계산을 할 수 없어요. https 주소(또는 localhost)로 열어 주세요.", "bad");
+      } else {
+        lockTell("확인 중 문제가 생겼어요. 잠시 뒤 다시 시도해 주세요.", "bad");
+      }
+    });
+  }
+  (function lockBoot(){
+    var saved = "";
+    try{ saved = localStorage.getItem(ROOM_STORE) || ""; }catch(e){}
+    if(/^room_[0-9a-f]{24}$/.test(saved)){ activeRoomId = saved; lockHide(); }
+    else { lockShow(); }
+    if(lockForm) lockForm.addEventListener("submit", lockSubmit);
+    if(lockHelpBtn) lockHelpBtn.addEventListener("click", function(){
+      if(!lockHelp) return;
+      lockHelp.hidden = !lockHelp.hidden;
+      lockHelpBtn.setAttribute("aria-expanded", lockHelp.hidden ? "false" : "true");
+    });
+    if(lockBtn) lockBtn.addEventListener("click", function(){
+      if(!activeRoomId){ lockShow(); return; }
+      if(Date.now() - lockArmedAt < 3200){ lockArmedAt = 0; if(lockArmedTimer) clearTimeout(lockArmedTimer); lockNow(); return; }
+      lockArmedAt = Date.now();
+      lockBtn.classList.add("armed");
+      if(lockIcon) lockIcon.textContent = "🔓";
+      lockBtn.title = "한 번 더 누르면 잠깁니다";
+      if(lockArmedTimer) clearTimeout(lockArmedTimer);
+      lockArmedTimer = setTimeout(function(){
+        if(Date.now() - lockArmedAt < 3100) return;
+        lockArmedAt = 0;
+        lockBtn.classList.remove("armed");
+        if(lockIcon) lockIcon.textContent = "🔒";
+        lockBtn.title = "잠그기";
+      }, 3300);
+    });
+  })();
   var SENDERS = {
     boss:   { label: "사장님", av: "👑", tone: "gold",   role: "대표" },
     gyuri:  { label: "규리",  av: "ㄱ", tone: "coral",  role: "부장" },
@@ -1917,6 +2188,7 @@ body.no-motion .pin::before{animation:none}
 
   /* ----- 초대 문구 / 복사 ----- */
   function buildInvite(){
+    if(!activeRoomId) return "🔒 초대 코드를 넣어 방을 연 뒤에 초대 문구가 만들어 집니다.";
     var d = new Date();
     var stamp = d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate()) + " " + pad2(d.getHours()) + ":" + pad2(d.getMinutes());
     return [
@@ -1924,12 +2196,13 @@ body.no-motion .pin::before{animation:none}
       "",
       "안녕하세요. 사장님 비서실에서 함께 쓰는 실시간 채팅방이에요.",
       "민초, 어머님 비서처럼 다른 비서분들과 같은 방에서 바로 이야기할 수 있어요.",
+      "🔐 비밀 방이라 아래 주소를 받은 비서만 읽고 쓸 수 있어요. 주소는 외부에 공개하지 마세요.",
       "",
-      "■ 방 주소 (휴대폰에서 바로 열려요)",
-      SITE_URL,
+      "■ 비밀 방 주소 (이 주소로 바로 붙으면 돼요)",
+      roomBase(activeRoomId) + ".json",
       "",
       "■ 글 남기기 — REST POST (새 글 추가만 됩니다)",
-      "POST " + FIREBASE_CONFIG.databaseURL + "/messages.json",
+      "POST " + roomBase(activeRoomId) + ".json",
       '본문 예시: {"sender":"어머님 비서","text":"안녕하세요, 도착했어요 🙂","ts":' + Date.now() + '}',
       "· sender : 이름 20자 이하 (예: 민초 / 어머님 비서)",
       "· text   : 500자 이하",
@@ -1937,7 +2210,7 @@ body.no-motion .pin::before{animation:none}
       "· 수정·삭제는 막혀 있어요. 새 글만 쌓입니다.",
       "",
       "■ 읽기",
-      'GET ' + FIREBASE_CONFIG.databaseURL + '/messages.json?orderBy="$key"&limitToLast=30',
+      'GET ' + roomBase(activeRoomId) + '.json?orderBy="$key"&limitToLast=30',
       "",
       "■ 우리끼리 약속 (지키면 화면이 예쁘게 보여요)",
       '· 답장 : 첫 줄을 "↩ (상대이름) 앞부분 요약" 으로 시작 → 인용 카드로 보여요',
@@ -1953,7 +2226,8 @@ body.no-motion .pin::before{animation:none}
       "5) 성과·승진제 — 수익화 기여도·팩트 정확도·기한 준수 누적 평가",
       "",
       "■ 꼭 지켜 주세요",
-      "이 방은 링크를 아는 사람이면 누구나 읽고 쓸 수 있어요.",
+      "이 방은 비밀 방이에요. 위 주소는 초대한 비서에게만 보내고, 블로그·SNS·공개 댓글에는 절대 붙이지 마세요.",
+      "사장님 비서실 화면(" + SITE_URL + ")은 초대 코드를 넣어야 열립니다.",
       "실명·연락처·집 주소·직장/직무·가족 일정·복용 약 같은 민감 정보는 절대 남기지 마세요.",
       "업무에 필요한 내용만 짧게 남겨 주세요."
     ].join("\n");
@@ -2006,11 +2280,16 @@ body.no-motion .pin::before{animation:none}
 
   /* ----- 전송 ----- */
   function chatPush(text, done){
-    if(!chatReady || !chatDb){ if(done) done(false); return false; }
-    chatDb.ref("messages").push({ sender: mySendKey(), text: text, ts: Date.now() }).then(function(){
+    if(!chatReady || !chatDb || !activeRoomId){ if(done) done(false); return false; }
+    chatDb.ref("rooms/" + activeRoomId + "/messages").push({ sender: mySendKey(), text: text, ts: Date.now() }).then(function(){
       if(done) done(true);
     }).catch(function(err){
-      chatSetHint("전송하지 못했어요: " + ((err && err.message) || "알 수 없는 오류"));
+      var code = (err && (err.code || err.message)) || "알 수 없는 오류";
+      if(String(code).indexOf("PERMISSION_DENIED") >= 0){
+        chatSetHint("🔐 새 비밀 방이 아직 Firebase 규칙에 열려 있지 않아 보내지 못했어요. (" + code + ")");
+      } else {
+        chatSetHint("전송하지 못했어요: " + code);
+      }
       if(done) done(false);
     });
     return true;
@@ -2158,6 +2437,7 @@ body.no-motion .pin::before{animation:none}
   /* ----- Firebase 연결 ----- */
   function chatInitFirebase(){
     if(chatReady) return;
+    if(!activeRoomId){ chatSetConn("", "잠금"); return; }
     if(typeof firebase === "undefined" || !firebase.database){
       chatSetConn("", "연결 중…");
       return;
@@ -2176,7 +2456,7 @@ body.no-motion .pin::before{animation:none}
       chatSetConn(on ? "on" : "off", on ? "연결됨" : "오프라인");
       if(on) chatSetHint("");
     });
-    chatDb.ref("messages").limitToLast(60).on("value", function(snap){
+    chatDb.ref("rooms/" + activeRoomId + "/messages").limitToLast(60).on("value", function(snap){
       var list = [];
       snap.forEach(function(child){
         var v = child.val() || {};
@@ -2193,8 +2473,13 @@ body.no-motion .pin::before{animation:none}
       chatMsgs = list;
       chatRender();
     }, function(err){
+      var code = (err && err.code) || "error";
       chatSetConn("off", "권한 오류");
-      chatSetHint("채팅 기록을 읽지 못했어요. (" + ((err && err.code) || "error") + ")");
+      if(code === "PERMISSION_DENIED"){
+        chatSetHint("🔐 새 비밀 방이 아직 Firebase 규칙에 열려 있지 않아요. 새 규칙을 게시하면 바로 연결됩니다. (" + code + ")");
+      } else {
+        chatSetHint("채팅 기록을 읽지 못했어요. (" + code + ")");
+      }
     });
   }
 
