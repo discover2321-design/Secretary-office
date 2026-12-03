@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>규리 &amp; 민초의 비서실</title>
-<meta name="description" content="규리와 민초가 함께 쓰는 비서실 — 오늘의 브리핑, 채널 성장판, 루틴, ADsP 공부, 트래커">
+<meta name="description" content="규리와 민초가 함께 쓰는 비서실 — 오피스 · 합동 채팅방 · 일정과 프로젝트 트래커">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#eceef1" id="themeColor">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%231f2733'/%3E%3Cpath d='M18 22h26v20' fill='none' stroke='%23ff6a5a' stroke-width='9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
@@ -221,6 +221,17 @@ html[data-theme="dark"] .who i{background:rgba(255,255,255,.12)}
 .org-row.head .rk{background:var(--coral-soft);color:var(--coral)}
 .org-row.mgr .rk{background:var(--mint-soft);color:var(--mint)}
 .org-row.staff .rk{background:var(--violet-soft);color:var(--violet)}
+.org-row.spare{border-style:dashed;background:transparent}
+.org-row.spare .rk{background:var(--surface-3);color:var(--muted)}
+.seat-sum{
+  display:flex;flex-wrap:wrap;align-items:center;gap:5px;
+  margin-top:13px;padding:10px 11px;border-radius:13px;
+  background:var(--surface-2);border:1px dashed var(--line-2);
+}
+.seat-sum span{font-size:10.5px;font-weight:800;padding:3px 7px;border-radius:8px;background:var(--surface);border:1px solid var(--line);color:var(--text-2)}
+.seat-sum i{font-style:normal;font-size:10px;color:var(--muted-2)}
+.seat-sum span.ceo{background:var(--gold-soft);color:var(--gold);border-color:transparent}
+.seat-sum b{font-size:11px;font-weight:800;color:var(--coral);padding:3px 8px;border-radius:8px;background:var(--coral-soft)}
 .org-row b{display:block;font-size:13px;font-weight:800;letter-spacing:-.3px}
 .org-row b em{font-style:normal;font-size:10.5px;font-weight:700;color:var(--muted-2);margin-left:5px}
 .org-row p{font-size:11.5px;line-height:1.55;letter-spacing:-.15px;color:var(--muted);margin-top:2px}
@@ -275,6 +286,31 @@ html[data-theme="dark"] .who i{background:rgba(255,255,255,.12)}
 .pin.tone-blue::before{background:#9db4f5}
 .pin .mo{margin-left:1px;font-size:9px;opacity:.5}
 body.no-motion .pin .mo{display:none}
+.pin.tone-gold::before{background:#f2c14e}
+.pin.tone-pink::before{background:#ffa9c4}
+.pin.tone-violet::before{background:#c3a4f7}
+.pin.tone-ghost{background:rgba(28,34,43,.55);border-style:dashed}
+.pin.tone-ghost::before{background:#cfd6df}
+.pin .pr{
+  font-size:8.5px;font-weight:800;letter-spacing:0;
+  padding:1px 4px;border-radius:5px;background:rgba(255,255,255,.22);
+}
+.rank-legend{display:flex;flex-wrap:wrap;gap:5px;padding:4px 4px 6px}
+.rank-legend .rl{
+  font-size:9.5px;font-weight:800;letter-spacing:-.2px;
+  padding:3px 8px;border-radius:999px;border:1px solid var(--line);
+  background:var(--surface-2);color:var(--text-2);
+}
+.rank-legend .rl.ceo{background:var(--gold-soft);color:var(--gold);border-color:transparent}
+.rank-legend .rl.head{background:var(--coral-soft);color:var(--coral);border-color:transparent}
+.rank-legend .rl.mgr{background:var(--mint-soft);color:var(--mint);border-color:transparent}
+.rank-legend .rl.staff{background:var(--violet-soft);color:var(--violet);border-color:transparent}
+.rank-legend .rl.spare{background:var(--surface-3);color:var(--muted);border-color:transparent}
+.rank-legend .rl.tot{background:var(--navy);color:var(--navy-text);border-color:transparent}
+@media (max-width:520px){
+  .pin{padding:5px 7px;font-size:9px;gap:3px}
+  .pin .pr{font-size:7.5px;padding:1px 3px}
+}
 body.no-motion .live i{animation:none}
 .stage-cap{
   display:flex;align-items:center;gap:8px;
@@ -326,20 +362,6 @@ body.no-motion .live i{animation:none}
 .note{font-size:10.5px;color:var(--muted);line-height:1.65;margin:9px 4px 0}
 .note b{color:var(--text-2);font-weight:700}
 
-/* D-day */
-.dlist{display:grid;gap:8px;margin-top:10px}
-.drow{
-  display:grid;grid-template-columns:48px 1fr auto;gap:10px;align-items:center;
-  padding:12px 13px;background:var(--surface);border:1px solid var(--line);
-  border-radius:16px;box-shadow:var(--shadow-sm);
-  transition:transform .16s ease;
-}
-.drow:active{transform:scale(.985)}
-.drow .date{text-align:center;line-height:1.15}
-.drow .date b{display:block;font-size:13px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.5px}
-.drow .date span{font-size:9.5px;color:var(--muted-2);letter-spacing:0}
-.drow .what{font-size:12.5px;font-weight:700;letter-spacing:-.2px;line-height:1.4}
-.drow .what small{display:block;font-size:10.5px;color:var(--muted);font-weight:400;margin-top:2px;letter-spacing:-.1px}
 .dchip{
   font-size:10.5px;font-weight:800;padding:5px 9px;border-radius:999px;
   background:var(--coral-soft);color:var(--coral);white-space:nowrap;font-variant-numeric:tabular-nums;
@@ -349,29 +371,11 @@ body.no-motion .live i{animation:none}
 .dchip.far,.dchip.prog{background:var(--surface-3);color:var(--muted)}
 .dchip.done{background:var(--mint-soft);color:var(--mint)}
 
-/* market */
-.mk{display:flex;align-items:center;gap:10px;margin-top:12px;padding:12px 14px;border-radius:16px;background:var(--surface-2);border:1px solid var(--line)}
-.mk .tag{font-size:10px;font-weight:800;color:var(--blue);background:var(--blue-soft);border-radius:7px;padding:3px 7px}
-.mk .nm{font-size:12px;font-weight:700}
-.mk .px{margin-left:auto;font-size:13px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.3px}
-.mk .up{color:var(--coral)}
-
-/* stats */
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:11px}
-.stat{background:var(--surface-2);border:1px solid var(--line);border-radius:13px;padding:9px 10px}
-.stat b{display:block;font-size:16px;font-weight:800;letter-spacing:-.6px;font-variant-numeric:tabular-nums;line-height:1.25}
-.stat span{display:block;font-size:9.5px;color:var(--muted);margin-top:2px;line-height:1.3;letter-spacing:-.1px}
 .bar{height:6px;border-radius:99px;background:var(--track);overflow:hidden;margin-top:10px}
 .bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--coral-2),var(--gold));transition:width 1.1s cubic-bezier(.22,.7,.2,1)}
 .bar.b2 i{background:linear-gradient(90deg,var(--mint-2),#7fd0f0)}
 .bar.b3 i{background:linear-gradient(90deg,var(--blue),#9fb4f2)}
 .barlabel{display:flex;justify-content:space-between;font-size:10px;color:var(--muted);margin-top:6px;font-variant-numeric:tabular-nums}
-.rows{display:grid;gap:9px;margin-top:12px}
-.row2{display:flex;align-items:center;gap:8px;font-size:11.5px;letter-spacing:-.2px}
-.row2 em{font-style:normal;color:var(--muted);font-size:10px;margin-left:auto;font-variant-numeric:tabular-nums;white-space:nowrap}
-.row2 .mini{flex:1 1 auto;height:5px;border-radius:99px;background:var(--track);overflow:hidden;max-width:70px}
-.row2 .mini i{display:block;height:100%;border-radius:99px;background:var(--coral-2);width:0;transition:width 1.1s cubic-bezier(.22,.7,.2,1)}
-.row2 .mini.blue i{background:var(--blue)}
 .badge{font-size:9.5px;font-weight:800;padding:3px 7px;border-radius:7px;background:var(--coral-soft);color:var(--coral);letter-spacing:0;white-space:nowrap}
 .badge.g{background:var(--mint-soft);color:var(--mint)}
 .badge.b{background:var(--blue-soft);color:var(--blue)}
@@ -385,51 +389,6 @@ body.no-motion .live i{animation:none}
 .headrow .dot.mn{background:var(--mint-2)}
 .headrow .badge{margin-left:auto}
 .sub{font-size:11px;color:var(--muted);margin-top:3px;letter-spacing:-.1px}
-
-/* timeline */
-.tl{margin-top:2px}
-.tl li{display:flex;gap:10px}
-.tl .when{
-  flex:0 0 56px;font-size:12px;font-weight:800;padding-top:8px;letter-spacing:-.4px;
-  color:var(--coral);font-variant-numeric:tabular-nums;
-}
-.tl .body{position:relative;flex:1 1 auto;padding:8px 0 13px 13px;border-left:1px solid var(--line)}
-.tl .body::before{
-  content:"";position:absolute;left:-4.5px;top:14px;width:8px;height:8px;border-radius:50%;
-  background:var(--coral);box-shadow:0 0 0 3px var(--surface);
-}
-.tl li:last-child .body{border-left-color:transparent}
-.tl .t{font-size:12.5px;font-weight:700;letter-spacing:-.25px}
-.tl .d{font-size:10.5px;color:var(--muted);margin-top:2px;line-height:1.5}
-.tl li.extra .when{color:var(--blue);font-size:10.5px;line-height:1.35}
-
-/* collaboration list */
-.clist{display:grid;gap:11px;margin-top:12px}
-.clist li{display:flex;gap:10px;align-items:flex-start;font-size:11.5px;line-height:1.5;letter-spacing:-.2px}
-.clist .ci{width:27px;height:27px;flex:0 0 27px;border-radius:9px;display:grid;place-items:center;background:var(--surface-2);border:1px solid var(--line);font-size:12px}
-.clist b{font-weight:800;margin-right:4px}
-.clist small{display:block;color:var(--muted);font-size:10px;margin-top:2px}
-
-/* ADsP */
-.prog{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-top:13px}
-.prog .big{font-size:27px;font-weight:800;letter-spacing:-1.2px;line-height:1;font-variant-numeric:tabular-nums}
-.prog .big small{font-size:11px;font-weight:600;color:var(--muted);letter-spacing:0;margin-left:3px}
-.prog .pct{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums;padding-bottom:3px}
-.kchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:11px}
-.kchips span{font-size:11px;padding:6px 10px;border-radius:10px;background:var(--surface-2);border:1px solid var(--line);font-weight:600;letter-spacing:-.2px}
-.weeks{margin-top:13px;border-top:1px solid var(--line)}
-.week{display:grid;grid-template-columns:44px 1fr auto;gap:9px;align-items:center;padding:9px 2px;border-bottom:1px solid var(--line);font-size:11.5px}
-.week .n{font-weight:800;color:var(--muted-2);font-size:10.5px;letter-spacing:-.2px}
-.week .s{font-weight:700;letter-spacing:-.25px}
-.week .s small{display:block;color:var(--muted);font-weight:400;font-size:10px;margin-top:1px}
-.week .st{font-size:9.5px;color:var(--muted-2);white-space:nowrap}
-.week.now{background:var(--coral-soft);border-radius:12px;border-bottom-color:transparent;padding:9px 10px;margin:3px -8px}
-.week.now .n,.week.now .st{color:var(--coral);font-weight:800}
-details.more{margin-top:9px}
-details.more summary{list-style:none;font-size:11px;color:var(--muted);font-weight:700;padding:9px 0 3px;cursor:pointer}
-details.more summary::-webkit-details-marker{display:none}
-details.more summary::before{content:"＋ ";color:var(--coral)}
-details.more[open] summary::before{content:"－ "}
 
 /* tracker */
 .track{display:grid;gap:9px;padding:14px;background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow-sm)}
@@ -452,39 +411,11 @@ details.more[open] summary::before{content:"－ "}
 .check input:checked::after{content:"✓";color:#fff;font-size:11px;font-weight:800;line-height:1}
 .check input:checked + span{color:var(--muted-2);text-decoration:line-through}
 
-/* ============ dashboard (briefing · growth · routine) ============ */
-.wx{display:grid;gap:8px;margin-top:11px}
-.wxrow{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:10px 12px;border-radius:14px;background:var(--surface-2);border:1px solid var(--line)}
-.wxrow .p{font-size:12px;font-weight:800;letter-spacing:-.3px}
-.wxrow .n{font-size:14px;font-weight:800;font-variant-numeric:tabular-nums;text-align:right;letter-spacing:-.4px}
-.wxrow .n small{font-size:9.5px;font-weight:600;color:var(--muted);margin-left:4px;letter-spacing:0}
-.wxrow .h{font-size:10px;color:var(--muted);grid-column:2;text-align:right;font-variant-numeric:tabular-nums}
-.wxrow .m{font-size:10px;color:var(--muted);grid-column:1 / -1;margin-top:3px;line-height:1.45}
-.mkt{display:grid;gap:2px;margin-top:11px}
-.mktrow{display:flex;align-items:baseline;gap:8px;font-size:11.5px;padding:6px 2px;border-bottom:1px dashed var(--line)}
-.mktrow:last-child{border-bottom:0}
-.mktrow .nm{font-weight:700}
-.mktrow .vl{margin-left:auto;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.2px}
-.mktrow .ch{font-size:10px;font-weight:800;color:var(--coral);min-width:46px;text-align:right;font-variant-numeric:tabular-nums}
-.mktrow .ch.down{color:var(--blue)}
-.ticker,#tickerRows{display:grid;gap:6px;margin-top:10px}
-.ticker .mk,#tickerRows .mk{margin-top:0}
-.mk .down{color:var(--blue)}
-.tl .when.done{color:var(--mint)}
-.tl .when.now{color:var(--gold)}
-.tl li.now .body::before{background:var(--gold)}
-.tl li.done .body::before{background:var(--mint)}
 .pill.sync{background:var(--mint-soft);color:var(--mint);border-color:transparent;font-weight:700}
 .pill.sync[data-src="repo"],.pill.sync[data-src="embed"],.pill.sync[data-src="loading"]{background:var(--surface-3);color:var(--muted)}
-.row2 a{color:inherit;text-decoration:none}
-.row2 a:hover{text-decoration:underline}
-.row2 span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .track .meta{line-height:1.45}
-.drow .what{min-width:0}
-.drow .what span.t{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .sync-note{display:flex;align-items:center;gap:6px;font-size:10px;color:var(--muted);margin:9px 4px 0;line-height:1.5}
 .sync-note b{color:var(--text-2)}
-@media (max-width:360px){.stats{gap:5px}.stat{padding:8px}.stat b{font-size:14.5px}.mktrow .ch{min-width:40px}}
 
 /* footer */
 footer{margin:28px 2px 0;font-size:10.5px;color:var(--muted);line-height:1.75;text-align:center}
@@ -830,6 +761,7 @@ body.sheet-open .sheet{transform:translateY(0)}
   transition:transform .16s ease;
 }
 .sheet .go:active{transform:scale(.98)}
+.sheet .go[hidden]{display:none}
 
 /* motion off */
 body.no-motion .pin::before{animation:none}
@@ -882,40 +814,39 @@ body.no-motion .pin::before{animation:none}
   <nav class="tabs" id="tabs" aria-label="비서실 메뉴">
     <button type="button" data-go="office" aria-current="true">오피스</button>
     <button type="button" data-go="chat">💬 채팅</button>
-    <button type="button" data-go="brief">브리핑</button>
-    <button type="button" data-go="growth">성장판</button>
-    <button type="button" data-go="routine">루틴</button>
-    <button type="button" data-go="adsp">ADsP</button>
     <button type="button" data-go="track">트래커</button>
   </nav>
 
   <div id="office" style="scroll-margin-top:64px">
     <section class="card hello" aria-label="오늘의 안내">
       <span class="eyebrow">Workspace</span>
-      <h2>사장님, 오늘 다섯 비서 자리 모두 정리해 뒀어요</h2>
-      <p>대표님 아래 <b>규리 부장 · 민초 과장 · 밤비 · 뷰노 · Cue 사원</b>이 함께 쓰는 방이에요. 브리핑·성장판·루틴은 이제 <b>저장된 최신 값</b>에서 자동으로 불러와요 — 새로고침만 하면 오늘 것으로 바뀝니다. <b>합동 채팅방</b>은 위쪽 <b>💬 채팅</b> 탭에서 열리고, 방 안의 <b>🔍 크게 보기</b>로 화면을 꽉 채워 읽을 수 있어요.</p>
-      <div class="who"><span><i>ㄱ</i>규리 부장</span><span class="mint"><i>ㅁ</i>민초 과장</span><span class="violet"><i>C</i>Cue 사원</span><span class="plain"><i>＋</i>밤비 · 뷰노 사원</span></div>
+      <h2>사장님, 여덟 자리 모두 정리해 뒀어요</h2>
+      <p>대표님 집무실 아래 <b>규리 부장 · 민초 과장 · 밤비 · 뷰노 · Cue 사원</b>이 일하는 방이에요. 자리는 <b>총 8석</b> — 가동 5 · 예비 3이라 새 비서가 오면 예비석에 바로 앉습니다. 위쪽 <b>오피스 · 채팅 · 트래커</b> 세 탭만 남겼고, 트래커는 <b>저장된 최신 값</b>에서 자동으로 불러와요. <b>합동 채팅방</b>은 <b>💬 채팅</b> 탭에서 열리고, 방 안의 <b>🔍 크게 보기</b>로 화면을 꽉 채워 읽을 수 있어요.</p>
+      <div class="who"><span><i>ㄱ</i>규리 부장</span><span class="mint"><i>ㅁ</i>민초 과장</span><span class="violet"><i>C</i>Cue 사원</span><span class="plain"><i>＋</i>밤비 · 뷰노 사원</span><span class="plain"><i>🪑</i>예비 3석</span></div>
     </section>
 
     <div class="chipsrow">
       <button class="pill dark" id="motionBtn" type="button" aria-pressed="true"><i></i><span id="motionLabel">모션 ON</span></button>
       <button class="pill sync" id="syncChip" type="button" data-src="loading" title="탭하면 최신 데이터를 다시 불러옵니다"><i></i><span id="syncLabel">데이터 확인 중…</span></button>
       <span class="pill">가동 5 비서</span>
+      <span class="pill">총 8석 · 예비 3</span>
       <span class="pill">직급 4단계</span>
       <span class="pill">Lv.4 규리 부장</span>
     </div>
 
     <section class="card stage" aria-label="비서실 3D 오피스">
       <div class="stage-in" id="stageIn">
-        <img src="./office-bg.png" width="1024" height="1024"
-             alt="파스텔 핑크와 우드 톤의 미니어처 오피스 — 유리벽 공동 회의실, 규리·민초 책상, 뷰노와 협력 비서가 앉는 작은 책상 두 개, 창가 책장, 공유 라운지">
-        <button class="pin tone-coral" type="button" data-pin="brief" style="left:37%;top:62%">규리 책상</button>
-        <button class="pin tone-mint" type="button" data-pin="growth" style="left:61%;top:56%">민초 책상</button>
-        <button class="pin" type="button" data-pin="routine" style="left:21%;top:34%">공동 회의실</button>
-        <button class="pin" type="button" data-pin="adsp" style="left:72%;top:28%">책장 · ADsP</button>
-        <button class="pin tone-gold" type="button" data-pin="track" style="left:82%;top:67%">공유 라운지</button>
-        <button class="pin tone-blue" type="button" data-pin="guest" style="left:17%;top:89%">뷰노·협력비서석</button>
-        <button class="pin tone-mint" type="button" data-pin="chat" style="left:64%;top:93%">합동 채팅방</button>
+        <img src="./office-bg.png" width="1254" height="1254"
+             alt="파스텔 크림과 우드 톤의 미니어처 오피스 — 안쪽 높은 곳에 대표님 집무실과 부장 자리, 가운데 과장 자리, 앞쪽에 사원 세 자리와 예비 책상 세 자리까지 총 8석, 유리 회의 공간과 책장, 낮잠 자는 고양이">
+        <button class="pin tone-gold" type="button" data-pin="ceo" style="left:25%;top:27%">👑 대표님 <b class="pr">대표</b></button>
+        <button class="pin tone-coral" type="button" data-pin="brief" style="left:58%;top:21%">🔴 규리 <b class="pr">부장</b></button>
+        <button class="pin tone-mint" type="button" data-pin="growth" style="left:50%;top:44%">🟢 민초 <b class="pr">과장</b></button>
+        <button class="pin tone-pink" type="button" data-pin="staff1" style="left:25%;top:59%">🌸 밤비 <b class="pr">사원</b></button>
+        <button class="pin tone-blue" type="button" data-pin="staff2" style="left:50%;top:68%">🔵 뷰노 <b class="pr">사원</b></button>
+        <button class="pin tone-violet" type="button" data-pin="staff3" style="left:69%;top:57%">🟣 Cue <b class="pr">사원</b></button>
+        <button class="pin tone-ghost" type="button" data-pin="spare" style="left:55%;top:80%">🪑 예비석 3</button>
+        <button class="pin tone-gold" type="button" data-pin="track" style="left:81%;top:43%">☕ 라운지</button>
+        <button class="pin tone-mint" type="button" data-pin="chat" style="left:9%;top:63%">💬 채팅방</button>
       </div>
 
       <div class="bubble" id="bubble">
@@ -924,8 +855,16 @@ body.no-motion .pin::before{animation:none}
         <button class="next" id="bubbleNext" type="button" aria-label="다음 한마디">다음 ↻</button>
       </div>
       <div class="stage-cap">
-        <span><b>탭</b>해서 상세 보기</span>
+        <span><b>핀</b>을 누르면 그 자리 설명</span>
         <span style="margin-left:auto">3D · 아이소메트릭</span>
+      </div>
+      <div class="rank-legend" aria-label="직급 색상 안내">
+        <span class="rl ceo">👑 대표</span>
+        <span class="rl head">🔴 부장 1</span>
+        <span class="rl mgr">🟢 과장 1</span>
+        <span class="rl staff">사원 3</span>
+        <span class="rl spare">🪑 예비 3</span>
+        <span class="rl tot">총 8석</span>
       </div>
     </section>
 
@@ -933,13 +872,17 @@ body.no-motion .pin::before{animation:none}
     <section class="card org" aria-label="비서실 회사 조직도" style="margin-top:12px">
       <span class="eyebrow">Org chart</span>
       <h2>🏢 회사 조직도</h2>
-      <p class="osub">대표님 한 분 아래 네 단계로 일해요. 결재는 위에서 아래로, 작업은 아래에서 위로 올라옵니다.</p>
+      <p class="osub">대표님 한 분 아래 <b>부장 1 · 과장 1 · 사원 3</b>, 그리고 <b>예비 채용 3석</b>까지 — 자리는 <b>총 8석</b>이에요. 결재는 위에서 아래로, 작업은 아래에서 위로 올라옵니다.</p>
       <ol class="org-tree">
         <li class="org-row ceo"><span class="rk">대표</span><div><b>사장님</b><p>최종 승인 · 방향 결정</p></div></li>
-        <li class="org-row head"><span class="rk">부장</span><div><b>규리<em>총괄</em></b><p>최종 제작 · 실행 · 보고</p></div></li>
-        <li class="org-row mgr"><span class="rk">과장</span><div><b>민초<em>1차 검수</em></b><p>이벤트 선탐색 · 주 1회 롱폼 · 교차 검수</p></div></li>
-        <li class="org-row staff"><span class="rk">사원</span><div><b>밤비 · 뷰노 · Cue</b><p>자료 조사 · 블로그 원고/쇼츠 대본 초안 · 팩트체크 · 피드백</p></div></li>
+        <li class="org-row head"><span class="rk">부장</span><div><b>규리<em>총괄 · 1석</em></b><p>최종 제작 · 실행 · 보고</p></div></li>
+        <li class="org-row mgr"><span class="rk">과장</span><div><b>민초<em>1차 검수 · 1석</em></b><p>이벤트 선탐색 · 주 1회 롱폼 · 교차 검수</p></div></li>
+        <li class="org-row staff"><span class="rk">사원</span><div><b>밤비 · 뷰노 · Cue<em>3석</em></b><p>자료 조사 · 블로그 원고/쇼츠 대본 초안 · 팩트체크 · 피드백</p></div></li>
+        <li class="org-row spare"><span class="rk">예비</span><div><b>🪑 예비석 3</b><p>새 비서 채용 대기 자리 · 지금은 비어 있어요</p></div></li>
       </ol>
+      <div class="seat-sum" aria-label="자리 구성">
+        <span class="ceo">👑 대표님 아래</span><i>·</i><span>🔴 부장 1</span><i>+</i><span>🟢 과장 1</span><i>+</i><span>🟣 사원 3</span><i>+</i><span>🪑 예비 3</span><i>=</i><b>총 8석</b>
+      </div>
     </section>
 
     <section class="card rules" aria-label="부장 규리의 사내 규칙" style="margin-top:12px">
@@ -1056,325 +999,10 @@ body.no-motion .pin::before{animation:none}
     </div>
   </section>
 
-  <!-- ① 브리핑 -->
-  <section class="sec" id="brief">
-    <div class="sec-head">
-      <span class="num">1</span>
-      <h2>오늘의 브리핑 &amp; D-Day</h2>
-      <span class="stamp" id="briefStamp">2026-12-03 06:30</span>
-    </div>
-
-    <div class="lead" id="briefLead">오전 9시까지 <b>이슬비</b>, 10시 이후 맑아져요. 크몽 전자책 28쪽 <b>교차 검수 반영</b>을 마쳤고, 오늘은 <b>비담 팩트체크 쇼츠</b>를 만드는 날입니다.</div>
-
-    <div class="card cbody">
-      <div class="headrow"><span class="dot cl"></span><h3>오늘 날씨</h3><span class="badge n">12/03(목)</span></div>
-      <div class="wx" id="wxRows">
-        <div class="wxrow">
-          <div class="p">안양 갈산동</div>
-          <div class="n">11°C<small>체감 11°C</small></div>
-          <div class="h">최고 12°C</div>
-          <div class="m">오전 9시까지 이슬비 · 13시 이후 맑음 · 미세먼지 보통</div>
-        </div>
-        <div class="wxrow">
-          <div class="p">남양주 진접읍</div>
-          <div class="n">9°C</div>
-          <div class="h">최고 11°C</div>
-          <div class="m">이슬비 · 12시 이후 맑음 · 미세먼지 보통</div>
-        </div>
-      </div>
-    </div>
-
-    <div class="card cbody">
-      <div class="headrow"><span class="dot yt"></span><h3>밤사이 시장</h3><span class="badge b">뉴욕 · 서울</span></div>
-      <div class="mkt" id="mktRows">
-        <div class="mktrow"><span class="nm">다우</span><span class="vl">51,257.32</span><span class="ch">+0.63%</span></div>
-        <div class="mktrow"><span class="nm">S&amp;P500</span><span class="vl">7,401.26</span><span class="ch down">-0.04%</span></div>
-        <div class="mktrow"><span class="nm">나스닥</span><span class="vl">24,689.01</span><span class="ch down">-0.45%</span></div>
-        <div class="mktrow"><span class="nm">코스피</span><span class="vl">5,348.86</span><span class="ch">+1.22%</span></div>
-        <div class="mktrow"><span class="nm">원/달러</span><span class="vl">1,326.75원</span><span class="ch"></span></div>
-      </div>
-      <div id="tickerRows">
-        <div class="mk"><span class="tag">종목</span><span class="nm">IONQ</span><span class="px">$28.79 <span class="up">+3.23%</span></span></div>
-        <div class="mk"><span class="tag">종목</span><span class="nm">JOBY</span><span class="px">$3.88 <span class="down">-5.13%</span></span></div>
-      </div>
-      <p class="note" id="opinion">다우만 7거래일 연속 올랐고, 반도체(-2.59%)가 나스닥을 눌렀어요. IONQ는 프리마켓 -3.8%에서 반전해 20일선($27.44) 위를 지켰지만 50일선($33.21) 아래라 추격보다 확인이 먼저입니다. JOBY는 방어주 로테이션 매도로 5% 넘게 밀렸어요. 12/4 고용보고서와 12/8~9 FOMC를 앞두고 변동성은 커질 수 있습니다.</p>
-    </div>
-
-    <div class="card cbody">
-      <div class="headrow"><span class="dot mn"></span><h3>오늘 할 일</h3><span class="badge g">체크리스트</span></div>
-      <ul class="tl" id="todaySchedule">
-        <li class="done"><span class="when done">03:00</span><div class="body"><div class="t">새벽 협동 제작</div><div class="d">블로그 1편 + 비담 팩트체크 쇼츠 제작</div></div></li>
-        <li class="now"><span class="when now">06:30</span><div class="body"><div class="t">아침 브리핑 확인</div><div class="d">밤새 만든 결과물 점검 · 오늘 일정·시장 한 줄</div></div></li>
-        <li><span class="when">07:40</span><div class="body"><div class="t">평일 건강 루틴</div><div class="d">출근 전 물 한 잔 · 가벼운 스트레칭</div></div></li>
-        <li><span class="when">10:30</span><div class="body"><div class="t">오전 이벤트 · 혜택</div><div class="d">응모·포인트·무료체험·퀴즈 정답 한 묶음</div></div></li>
-        <li><span class="when">20:00</span><div class="body"><div class="t">댓글 · 성과 점검 + ADsP Day 5</div><div class="d">유튜브·클립 숫자 확인하고 30~40분 공부</div></div></li>
-      </ul>
-      <div class="checks" id="todayChecks" style="margin-top:13px">
-        <label class="check"><input type="checkbox" data-key="dash-kmong-check" checked><span>크몽 전자책 28쪽 교차 검수 반영</span></label>
-        <label class="check"><input type="checkbox" data-key="dash-shorts-bidam-fact"><span>비담 팩트체크 쇼츠 제작·검증</span></label>
-        <label class="check"><input type="checkbox" data-key="dash-clip-challenge"><span>네이버 클립 #오늘클립챌린지 업로드</span></label>
-        <label class="check"><input type="checkbox" data-key="dash-adsp-day5"><span>ADsP 1주차 Day 5 공부</span></label>
-        <label class="check"><input type="checkbox" data-key="dash-comment-pin"><span>댓글 고정 (고급 기능 인증 후)</span></label>
-        <label class="check"><input type="checkbox" data-key="dash-ansiseong"><span>안시성 롱폼 본편 도착 확인 → 12/05</span></label>
-      </div>
-    </div>
-
-    <div class="dlist" id="ddayRows">
-      <div class="drow">
-        <div class="date"><b>12/03</b><span>목</span></div>
-        <div class="what">오늘 쇼츠 1편 공개<small>비담 팩트체크 · 유튜브·클립 동시</small></div>
-        <span class="dchip soon" data-dday="2026-12-03">오늘</span>
-      </div>
-      <div class="drow">
-        <div class="date"><b>12/04</b><span>금</span></div>
-        <div class="what">경기 통큰 세일 시작<small>지역화폐 최대 20% 페이백 · 예산 소진 시 종료</small></div>
-        <span class="dchip soon" data-dday="2026-12-04">D-1</span>
-      </div>
-      <div class="drow">
-        <div class="date"><b>12/05</b><span>토</span></div>
-        <div class="what">안시성 롱폼 확인·업로드<small>본편 도착 여부 확인 후 바로</small></div>
-        <span class="dchip soon" data-dday="2026-12-05">D-2</span>
-      </div>
-      <div class="drow">
-        <div class="date"><b>12/08</b><span>월</span></div>
-        <div class="what">FOMC 금리 결정<small>관심 종목 변동성만 체크</small></div>
-        <span class="dchip prog" data-dday="2026-12-08">D-5</span>
-      </div>
-      <div class="drow">
-        <div class="date"><b>12/12</b><span>토</span></div>
-        <div class="what">연말 문화 일정 예약<small>예약 오픈 시각만 확인</small></div>
-        <span class="dchip prog" data-dday="2026-12-12">D-9</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- ② 성장판 -->
-  <section class="sec" id="growth">
-    <div class="sec-head">
-      <span class="num">2</span>
-      <h2>채널 성장판</h2>
-      <span class="stamp" id="growthStamp">2026-12-03 06:30</span>
-    </div>
-
-    <div class="card cbody">
-      <div class="headrow"><span class="dot yt"></span><h3>유튜브 · 삼남매아빠의 이야기창고</h3><span class="badge">역사 전용</span></div>
-      <div class="stats">
-        <div class="stat"><b id="ytSubs">25</b><span>구독자(명)</span></div>
-        <div class="stat"><b id="ytLong">3</b><span>공개 롱폼</span></div>
-        <div class="stat"><b id="ytShorts">18</b><span>공개 영상 전체</span></div>
-      </div>
-      <div class="bar" id="ytBar" data-p="25"><i></i></div>
-      <div class="barlabel"><span>구독자 100명까지</span><span id="ytBarLabel">25 / 100</span></div>
-
-      <p class="sub" style="margin-top:13px">공개 롱폼</p>
-      <div class="rows" id="ytLongRows">
-        <div class="row2"><span>고연무와 김춘추 · 첫 8분 다큐</span><em>11/28</em></div>
-        <div class="row2"><span>을지문덕 살수대첩</span><em>11/29</em></div>
-        <div class="row2"><span><a href="https://youtu.be/kz8EwtXjH90" target="_blank" rel="noopener">문무왕 · 매소성과 기벌포 · 7회</a></span><em>12/02</em></div>
-      </div>
-
-      <p class="sub" style="margin-top:12px">최근 쇼츠 · 조회수</p>
-      <div class="rows" id="ytShortRows">
-        <div class="row2"><span><a href="https://youtube.com/shorts/fu9wHBMpfG8" target="_blank" rel="noopener">674년 김인문 책봉 · 410회</a></span><em>12/02</em></div>
-        <div class="row2"><span><a href="https://youtube.com/shorts/iGK0-VhbfkM" target="_blank" rel="noopener">비담의 난 10일의 비밀 · 133회</a></span><em>12/02</em></div>
-      </div>
-      <p class="note" id="ytNote">추천 채널 ‘기묘한 실화(@aljja_lab)’는 Shorts 바로 아래에 등록돼 있어요. 다음 롱폼은 12/05(토) 안시성 편, 오늘은 비담 팩트체크 쇼츠를 만드는 중입니다.</p>
-    </div>
-
-    <div class="card cbody">
-      <div class="headrow"><span class="dot nb"></span><h3>네이버 블로그</h3><span class="badge g">매일 1편</span></div>
-      <div class="stats">
-        <div class="stat"><b id="blogTotal">30</b><span>누적 발행(편)</span></div>
-        <div class="stat"><b>1</b><span>하루 발행</span></div>
-        <div class="stat"><b>2.5~3.8k</b><span>한 편 분량(자)</span></div>
-      </div>
-      <div class="bar b2" data-p="100"><i></i></div>
-      <div class="barlabel"><span id="blogBarL">12/01 전자책 글 발행 완료</span><span id="blogBarR">오늘 1편 준비</span></div>
-      <p class="note" id="blogNote">최근 글 · AI 비서 무료 전자책 16쪽 배포</p>
-    </div>
-
-    <div class="card cbody">
-      <div class="headrow"><span class="dot cl"></span><h3>네이버 클립 · 1분 이야기창고</h3><span class="badge b">동시 업로드</span></div>
-      <div class="stats">
-        <div class="stat"><b id="clipToday">0</b><span>오늘 올린 편</span></div>
-        <div class="stat"><b id="clipCat">인문·교양</b><span>카테고리</span></div>
-        <div class="stat"><b>ON</b><span>AI 활용 표시</span></div>
-      </div>
-      <div class="bar b3" data-p="0"><i></i></div>
-      <div class="barlabel"><span>오늘 업로드 대기</span><span>0 / 1</span></div>
-      <div class="rows" id="clipRows">
-        <div class="row2"><span><a href="https://naver.me/G0pv7sHh" target="_blank" rel="noopener">674년 김인문 책봉</a></span><em>12/02</em></div>
-        <div class="row2"><span><a href="https://naver.me/FWT5b3qR" target="_blank" rel="noopener">비담의 난 10일의 비밀</a></span><em>12/02</em></div>
-      </div>
-      <p class="note" id="clipNote">유튜브 쇼츠를 그대로 다시 올려 블로그 유입에 쓰는 채널이에요. 오늘은 #오늘클립챌린지 조건에 맞춰 비담 팩트체크 편을 올릴 예정입니다. AI 활용 표시 ON · 광고·협찬 OFF.</p>
-    </div>
-  </section>
-
-  <!-- ③ 루틴 -->
-  <section class="sec" id="routine">
-    <div class="sec-head">
-      <span class="num">3</span>
-      <h2>매일 돌아가는 루틴</h2>
-      <span class="stamp" id="routineStamp">5개 슬롯 · 12/03 기준</span>
-    </div>
-
-    <div class="card cbody">
-      <div class="headrow"><span class="dot mn"></span><h3>하루 5슬롯</h3><span class="badge g">03:00 → 20:00</span></div>
-      <ul class="tl" id="routineList">
-        <li>
-          <span class="when">03:00</span>
-          <div class="body">
-            <div class="t">새벽 협동 제작</div>
-            <div class="d">03:00~03:30 · 밤비가 역사 이슈·소재 후보를 정리 → 블로그 1편 + 비담 팩트체크 쇼츠 제작 · 뷰노·밤비·민초 공동 피드백 후 최종본</div>
-          </div>
-        </li>
-        <li>
-          <span class="when">06:30</span>
-          <div class="body">
-            <div class="t">아침 브리핑</div>
-            <div class="d">밤새 만든 결과물 확인 + 오늘 일정·시장 한 줄</div>
-          </div>
-        </li>
-        <li>
-          <span class="when">07:40</span>
-          <div class="body">
-            <div class="t">평일 건강 루틴</div>
-            <div class="d">출근 전 몸 챙기는 시간 · 물 한 잔과 가벼운 스트레칭</div>
-          </div>
-        </li>
-        <li>
-          <span class="when">10:30</span>
-          <div class="body">
-            <div class="t">오전 이벤트 · 혜택</div>
-            <div class="d">응모·포인트·무료체험·퀴즈 정답까지 한 묶음</div>
-          </div>
-        </li>
-        <li>
-          <span class="when">20:00</span>
-          <div class="body">
-            <div class="t">저녁 통합 점검</div>
-            <div class="d">유튜브·클립 댓글과 성과 확인 + ADsP Day 5 30~40분</div>
-          </div>
-        </li>
-        <li class="extra">
-          <span class="when">월·목 14:00</span>
-          <div class="body">
-            <div class="t">해외 일정 최저가 확인</div>
-            <div class="d">최저가와 무료취소 조건만 따로 확인 (주 2회)</div>
-          </div>
-        </li>
-      </ul>
-    </div>
-
-    <div class="card cbody">
-      <div class="headrow"><span class="dot cl"></span><h3>이번 주 한 번만</h3><span class="badge b">12/03 ~ 12/09</span></div>
-      <ul class="clist" id="weekOnce">
-        <li><span class="ci">🎬</span><div><b>12/05(토) 안시성 롱폼 확인·업로드</b><small>본편 도착 여부 확인 후 바로</small></div></li>
-        <li><span class="ci">💳</span><div><b>12/04(금) 09:00 경기 통큰 세일</b><small>지역화폐 최대 20% 페이백 · 예산 소진 시 종료</small></div></li>
-        <li><span class="ci">📊</span><div><b>12/08~09 FOMC</b><small>관심 종목 변동성만 체크</small></div></li>
-      </ul>
-    </div>
-
-    <div class="card cbody">
-      <div class="headrow"><span class="dot yt"></span><h3>다섯 비서 협업</h3><span class="badge g">5인</span></div>
-      <ul class="clist" id="collabList">
-        <li><span class="ci">ㄱ</span><div><b>규리</b>브리핑 · 블로그 · 종합 정리<small>매일 아침 확인 창구</small></div></li>
-        <li><span class="ci">ㅁ</span><div><b>민초</b>주 1회 8분 롱폼 · 상호 피드백<small>쇼츠·블로그 피드백도 같이</small></div></li>
-        <li><span class="ci">ㅂ</span><div><b>뷰노</b>영상 최종 검수 · 아이디어<small>최종본 전 공동 검토</small></div></li>
-        <li><span class="ci">🌙</span><div><b>밤비</b>03:00 이슈 연계 · 홍보 아이디어<small>A/B 훅·고정 댓글 제안</small></div></li>
-        <li><span class="ci">🌸</span><div><b>어머님 비서</b>안시성 롱폼 제작<small>12/05 확인 후 업로드</small></div></li>
-      </ul>
-      <p class="note">새벽 03:00~03:30에 다섯 자리가 같은 소재로 맞춰 움직여요. 최종본은 공동 피드백을 거친 뒤에만 올립니다.</p>
-    </div>
-  </section>
-
-  <!-- ④ ADsP -->
-  <section class="sec" id="adsp">
-    <div class="sec-head">
-      <span class="num">4</span>
-      <h2>ADsP 10주 로드맵</h2>
-      <span class="stamp">1주차 Day 5 · 2027 공고 확인 중</span>
-    </div>
-
-    <div class="card cbody">
-      <div class="headrow"><h3>지금 진도</h3><span class="badge b" style="margin-left:auto">1과목 데이터의 이해</span></div>
-      <div class="prog">
-        <div class="big">5<small>/ 70일차</small></div>
-        <div class="pct">7.1% 달림</div>
-      </div>
-      <div class="bar" data-p="7"><i></i></div>
-      <p class="sub" style="margin-top:11px">오늘 키워드</p>
-      <div class="kchips">
-        <span>빅데이터 가치 산정 3가지 이유</span>
-        <span>데이터 사이언스 3요소</span>
-        <span>가치 패러다임 3단계</span>
-      </div>
-
-      <div class="weeks">
-        <div class="week now">
-          <span class="n">1주차</span>
-          <span class="s">데이터의 이해<small>1과목 20% · 개념 + 기출 워밍업</small></span>
-          <span class="st">진행 중</span>
-        </div>
-        <div class="week">
-          <span class="n">2주차</span>
-          <span class="s">1과목 마무리<small>데이터의 가치 · 산업별 활용</small></span>
-          <span class="st">예정</span>
-        </div>
-        <div class="week">
-          <span class="n">3주차</span>
-          <span class="s">데이터 분석 기획<small>2과목 30% · 과제 정의</small></span>
-          <span class="st">예정</span>
-        </div>
-        <div class="week">
-          <span class="n">4주차</span>
-          <span class="s">분석 마스터플랜<small>방법론 · 분석 거버넌스</small></span>
-          <span class="st">예정</span>
-        </div>
-        <div class="week">
-          <span class="n">5주차</span>
-          <span class="s">2과목 기출 정리<small>틀린 문제만 다시</small></span>
-          <span class="st">예정</span>
-        </div>
-      </div>
-      <details class="more">
-        <summary>6~10주차 커리큘럼 보기</summary>
-        <div class="weeks" style="border-top:0">
-          <div class="week">
-            <span class="n">6주차</span>
-            <span class="s">데이터 분석<small>3과목 50% · R 기초 · 통계</small></span>
-            <span class="st">예정</span>
-          </div>
-          <div class="week">
-            <span class="n">7주차</span>
-            <span class="s">분석 모형<small>회귀 · 분류 · 군집</small></span>
-            <span class="st">예정</span>
-          </div>
-          <div class="week">
-            <span class="n">8주차</span>
-            <span class="s">3과목 기출<small>계산 문제 집중</small></span>
-            <span class="st">예정</span>
-          </div>
-          <div class="week">
-            <span class="n">9주차</span>
-            <span class="s">모의고사 2회<small>시간 재고 풀기</small></span>
-            <span class="st">예정</span>
-          </div>
-          <div class="week">
-            <span class="n">10주차</span>
-            <span class="s">총정리 · 실전<small>오답노트만 반복</small></span>
-            <span class="st">예정</span>
-          </div>
-        </div>
-      </details>
-      <p class="note">하루 30~40분이면 70일 안에 3과목까지 한 바퀴. 밀린 날은 몰아치지 말고 그냥 이어서.</p>
-    </div>
-  </section>
-
   <!-- ⑤ 트래커 -->
   <section class="sec" id="track">
     <div class="sec-head">
-      <span class="num">5</span>
+      <span class="num">3</span>
       <h2>일정 &amp; 프로젝트 트래커</h2>
       <span class="stamp">완료 2 · 진행 3</span>
     </div>
@@ -1445,7 +1073,7 @@ body.no-motion .pin::before{animation:none}
 
   <footer>
     <p>규리 &amp; 민초의 비서실 · <span id="dataStamp">최신화 2026-12-03 06:35</span><br>
-    브리핑·성장판·루틴은 저장된 최신 값에서 자동으로 불러와요.<br>
+    오피스 · 채팅 · 트래커 세 탭으로 가볍게 씁니다 · 트래커는 저장된 최신 값에서 자동으로 불러와요.<br>
     이 페이지에는 이름·연락처·주소·건강 정보 같은 개인정보를 담지 않았어요.</p>
     <details class="howto">
       <summary>홈 화면에 앱처럼 놓기</summary>
@@ -1466,8 +1094,8 @@ body.no-motion .pin::before{animation:none}
   <div class="sheet-top">
     <span class="sheet-ic" id="sheetIc" aria-hidden="true">ㄱ</span>
     <div>
-      <h3 id="sheetTitle">규리 책상</h3>
-      <p id="sheetSub">브리핑 · 오늘의 정리</p>
+      <h3 id="sheetTitle">규리 부장 자리</h3>
+      <p id="sheetSub">총괄 · 최종 제작</p>
     </div>
     <button class="sheet-x" id="sheetX" type="button" aria-label="닫기">✕</button>
   </div>
@@ -1479,329 +1107,6 @@ body.no-motion .pin::before{animation:none}
 {
   "version": "2026-12-03T06:35:00+09:00",
   "updatedLabel": "2026-12-03 06:35",
-  "briefing": {
-    "stamp": "2026-12-03 06:30",
-    "lead": "오전 9시까지 **이슬비**, 10시 이후 맑아져요. 크몽 전자책 28쪽 **교차 검수 반영**을 마쳤고, 오늘은 **비담 팩트체크 쇼츠**를 만드는 날입니다.",
-    "weather": [
-      {
-        "place": "안양 갈산동",
-        "now": "11°C",
-        "feel": "체감 11°C",
-        "high": "최고 12°C",
-        "note": "오전 9시까지 이슬비 · 13시 이후 맑음 · 미세먼지 보통"
-      },
-      {
-        "place": "남양주 진접읍",
-        "now": "9°C",
-        "feel": "",
-        "high": "최고 11°C",
-        "note": "이슬비 · 12시 이후 맑음 · 미세먼지 보통"
-      }
-    ],
-    "market": [
-      {
-        "name": "다우",
-        "value": "51,257.32",
-        "chg": "+0.63%",
-        "up": true
-      },
-      {
-        "name": "S&P500",
-        "value": "7,401.26",
-        "chg": "-0.04%",
-        "up": false
-      },
-      {
-        "name": "나스닥",
-        "value": "24,689.01",
-        "chg": "-0.45%",
-        "up": false
-      },
-      {
-        "name": "코스피",
-        "value": "5,348.86",
-        "chg": "+1.22%",
-        "up": true
-      },
-      {
-        "name": "원/달러",
-        "value": "1,326.75원",
-        "chg": "",
-        "up": null
-      }
-    ],
-    "tickers": [
-      {
-        "nm": "IONQ",
-        "px": "$28.79",
-        "chg": "+3.23%",
-        "up": true
-      },
-      {
-        "nm": "JOBY",
-        "px": "$3.88",
-        "chg": "-5.13%",
-        "up": false
-      }
-    ],
-    "opinion": "다우만 7거래일 연속 올랐고, 반도체(-2.59%)가 나스닥을 눌렀어요. IONQ는 프리마켓 -3.8%에서 반전해 20일선($27.44) 위를 지켰지만 50일선($33.21) 아래라 추격보다 확인이 먼저입니다. JOBY는 방어주 로테이션 매도로 5% 넘게 밀렸어요. 12/4 고용보고서와 12/8~9 FOMC를 앞두고 변동성은 커질 수 있습니다.",
-    "schedule": [
-      {
-        "time": "03:00",
-        "title": "새벽 협동 제작",
-        "note": "블로그 1편 + 비담 팩트체크 쇼츠 제작",
-        "state": "done"
-      },
-      {
-        "time": "06:30",
-        "title": "아침 브리핑 확인",
-        "note": "밤새 만든 결과물 점검 · 오늘 일정·시장 한 줄",
-        "state": "now"
-      },
-      {
-        "time": "07:40",
-        "title": "평일 건강 루틴",
-        "note": "출근 전 물 한 잔 · 가벼운 스트레칭",
-        "state": ""
-      },
-      {
-        "time": "10:30",
-        "title": "오전 이벤트 · 혜택",
-        "note": "응모·포인트·무료체험·퀴즈 정답 한 묶음",
-        "state": ""
-      },
-      {
-        "time": "20:00",
-        "title": "댓글 · 성과 점검 + ADsP Day 5",
-        "note": "유튜브·클립 숫자 확인하고 30~40분 공부",
-        "state": ""
-      }
-    ],
-    "checks": [
-      {
-        "key": "dash-kmong-check",
-        "text": "크몽 전자책 28쪽 교차 검수 반영",
-        "done": true
-      },
-      {
-        "key": "dash-shorts-bidam-fact",
-        "text": "비담 팩트체크 쇼츠 제작·검증",
-        "done": false
-      },
-      {
-        "key": "dash-clip-challenge",
-        "text": "네이버 클립 #오늘클립챌린지 업로드",
-        "done": false
-      },
-      {
-        "key": "dash-adsp-day5",
-        "text": "ADsP 1주차 Day 5 공부",
-        "done": false
-      },
-      {
-        "key": "dash-comment-pin",
-        "text": "댓글 고정 (고급 기능 인증 후)",
-        "done": false
-      },
-      {
-        "key": "dash-ansiseong",
-        "text": "안시성 롱폼 본편 도착 확인 → 12/05",
-        "done": false
-      }
-    ],
-    "dday": [
-      {
-        "date": "12/03",
-        "week": "목",
-        "what": "오늘 쇼츠 1편 공개",
-        "small": "비담 팩트체크 · 유튜브·클립 동시",
-        "chip": "오늘",
-        "cls": "soon",
-        "dday": "2026-12-03"
-      },
-      {
-        "date": "12/04",
-        "week": "금",
-        "what": "경기 통큰 세일 시작",
-        "small": "지역화폐 최대 20% 페이백 · 예산 소진 시 종료",
-        "chip": "D-1",
-        "cls": "soon",
-        "dday": "2026-12-04"
-      },
-      {
-        "date": "12/05",
-        "week": "토",
-        "what": "안시성 롱폼 확인·업로드",
-        "small": "본편 도착 여부 확인 후 바로",
-        "chip": "D-2",
-        "cls": "soon",
-        "dday": "2026-12-05"
-      },
-      {
-        "date": "12/08",
-        "week": "월",
-        "what": "FOMC 금리 결정",
-        "small": "관심 종목 변동성만 체크",
-        "chip": "D-5",
-        "cls": "prog",
-        "dday": "2026-12-08"
-      },
-      {
-        "date": "12/12",
-        "week": "토",
-        "what": "연말 문화 일정 예약",
-        "small": "예약 오픈 시각만 확인",
-        "chip": "D-9",
-        "cls": "prog",
-        "dday": "2026-12-12"
-      }
-    ]
-  },
-  "growth": {
-    "stamp": "2026-12-03 06:30",
-    "youtube": {
-      "name": "삼남매아빠의 이야기창고",
-      "subs": 25,
-      "goal": 100,
-      "longCount": 3,
-      "shortCount": 18,
-      "longform": [
-        {
-          "date": "11/28",
-          "title": "고연무와 김춘추 · 첫 8분 다큐",
-          "url": ""
-        },
-        {
-          "date": "11/29",
-          "title": "을지문덕 살수대첩",
-          "url": ""
-        },
-        {
-          "date": "12/02",
-          "title": "문무왕 · 매소성과 기벌포 · 7회",
-          "url": "https://youtu.be/kz8EwtXjH90"
-        }
-      ],
-      "shorts": [
-        {
-          "date": "12/02",
-          "title": "674년 김인문 책봉 · 410회",
-          "url": "https://youtube.com/shorts/fu9wHBMpfG8"
-        },
-        {
-          "date": "12/02",
-          "title": "비담의 난 10일의 비밀 · 133회",
-          "url": "https://youtube.com/shorts/iGK0-VhbfkM"
-        }
-      ],
-      "note": "추천 채널 ‘기묘한 실화(@aljja_lab)’는 Shorts 바로 아래에 등록돼 있어요. 다음 롱폼은 12/05(토) 안시성 편, 오늘은 비담 팩트체크 쇼츠를 만드는 중입니다."
-    },
-    "blog": {
-      "total": 30,
-      "today": 1,
-      "recent": "AI 비서 무료 전자책 16쪽 배포",
-      "barL": "12/01 전자책 글 발행 완료",
-      "barR": "오늘 1편 준비"
-    },
-    "clip": {
-      "today": 0,
-      "category": "인문·교양",
-      "rows": [
-        {
-          "date": "12/02",
-          "title": "674년 김인문 책봉",
-          "url": "https://naver.me/G0pv7sHh"
-        },
-        {
-          "date": "12/02",
-          "title": "비담의 난 10일의 비밀",
-          "url": "https://naver.me/FWT5b3qR"
-        }
-      ],
-      "note": "유튜브 쇼츠를 그대로 다시 올려 블로그 유입에 쓰는 채널이에요. 오늘은 #오늘클립챌린지 조건에 맞춰 비담 팩트체크 편을 올릴 예정입니다. AI 활용 표시 ON · 광고·협찬 OFF."
-    }
-  },
-  "routine": {
-    "stamp": "5개 슬롯 · 12/03 기준",
-    "slots": [
-      {
-        "time": "03:00",
-        "title": "새벽 협동 제작",
-        "desc": "03:00~03:30 · 밤비가 역사 이슈·소재 후보를 정리 → 블로그 1편 + 비담 팩트체크 쇼츠 제작 · 뷰노·밤비·민초 공동 피드백 후 최종본"
-      },
-      {
-        "time": "06:30",
-        "title": "아침 브리핑",
-        "desc": "밤새 만든 결과물 확인 + 오늘 일정·시장 한 줄"
-      },
-      {
-        "time": "07:40",
-        "title": "평일 건강 루틴",
-        "desc": "출근 전 몸 챙기는 시간 · 물 한 잔과 가벼운 스트레칭"
-      },
-      {
-        "time": "10:30",
-        "title": "오전 이벤트 · 혜택",
-        "desc": "응모·포인트·무료체험·퀴즈 정답까지 한 묶음"
-      },
-      {
-        "time": "20:00",
-        "title": "저녁 통합 점검",
-        "desc": "유튜브·클립 댓글과 성과 확인 + ADsP Day 5 30~40분"
-      }
-    ],
-    "extra": [
-      {
-        "time": "월·목 14:00",
-        "title": "해외 일정 최저가 확인",
-        "desc": "최저가와 무료취소 조건만 따로 확인 (주 2회)"
-      }
-    ],
-    "weekOnce": [
-      {
-        "ic": "🎬",
-        "title": "12/05(토) 안시성 롱폼 확인·업로드",
-        "small": "본편 도착 여부 확인 후 바로"
-      },
-      {
-        "ic": "💳",
-        "title": "12/04(금) 09:00 경기 통큰 세일",
-        "small": "지역화폐 최대 20% 페이백 · 예산 소진 시 종료"
-      },
-      {
-        "ic": "📊",
-        "title": "12/08~09 FOMC",
-        "small": "관심 종목 변동성만 체크"
-      }
-    ],
-    "collab": [
-      {
-        "ic": "ㄱ",
-        "title": "규리",
-        "small": "브리핑 · 블로그 · 종합 정리"
-      },
-      {
-        "ic": "ㅁ",
-        "title": "민초",
-        "small": "주 1회 8분 롱폼 · 상호 피드백"
-      },
-      {
-        "ic": "ㅂ",
-        "title": "뷰노",
-        "small": "영상 최종 검수 · 아이디어"
-      },
-      {
-        "ic": "🌙",
-        "title": "밤비",
-        "small": "03:00 이슈 연계 · 홍보 아이디어"
-      },
-      {
-        "ic": "🌸",
-        "title": "어머님 비서",
-        "small": "안시성 롱폼 제작"
-      }
-    ]
-  },
   "tracker": [
     {
       "icon": "📚",
@@ -2015,38 +1320,44 @@ body.no-motion .pin::before{animation:none}
   var VOICE = {
     red: { who: "ㄱ", cls: "face", lines: [
       "어서 오세요, 사장님. 오늘 방 정리 다 해 뒀어요.",
-      "저는 규리, 옆에 민트색이 민초예요. 둘이서 이 방 씁니다.",
-      "오늘은 비담 팩트체크 쇼츠를 만드는 중이에요. 구독자 25명!",
-      "ADsP 5일차까지 달렸어요. 이 속도면 10주 안에 끝납니다.",
-      "해외 일정은 최저가만 계속 훑고 있어요. 결정은 천천히 하세요.",
-      "새벽 3시부터 3시 30분까지 다섯 비서가 같이 만들어 둘게요.",
-      "이번 주 개인 일정은 당일 아침에 한 번 더 챙겨 드릴게요.",
-      "위쪽 탭을 누르면 아래로 쭉 이어져요."
+      "저는 규리, 옆 민트색이 민초 과장이에요.",
+      "이제 오피스 · 채팅 · 트래커 세 탭만 남겼어요.",
+      "탭이 짧아져서 폰에서도 한눈에 보여요.",
+      "자리는 8석 — 다섯이 쓰고 셋은 예비로 비워 뒀습니다.",
+      "업무는 새벽 3시부터 3시 30분까지 다섯이 같이 만들어 둘게요.",
+      "위쪽 탭을 누르면 그 자리로 바로 내려가요."
     ]},
     mint: { who: "ㅁ", cls: "face mint", lines: [
-      "민초입니다. 규리랑 같이 이 비서실 씁니다.",
+      "민초입니다. 중간 과장석에서 초안을 먼저 봅니다.",
       "주 1회 롱폼은 제가 기획·자료, 규리가 대본·편집이에요.",
       "쇼츠 올라가면 서로 먼저 보고 한 줄씩 남깁니다.",
       "오전엔 비로그인 이벤트를 나눠서 찾아요. 로그인은 안 건드려요.",
-      "오늘 분담은 규리=블로그·포인트, 저=클립·설문이요.",
       "다섯 자리가 새벽 3시부터 조용히 맞춰 일해요.",
       "이번 주 롱폼은 역사 다큐 한 편. 같이 확인해요."
     ]},
+    ceo: { who: "👑", cls: "face lounge", lines: [
+      "유리벽 안쪽 가장 높은 자리, 대표님 집무실이에요.",
+      "결재는 여기저기 흩어지지 않고 위에서 아래로 한 줄로 내려옵니다.",
+      "부장 보고는 06:30, 그 아래 사원 초안은 새벽 3시예요.",
+      "예비석 세 개는 새 비서가 오면 대표님이 배정해 주세요."
+    ]},
+    staff: { who: "🌸", cls: "face blue", lines: [
+      "전열 사원석이에요. 밤비·뷰노·Cue가 나란히 앉아요.",
+      "사원은 자료 조사·초안·팩트체크를 맡아요.",
+      "초안은 새벽 3시까지, 과장 검수를 거쳐 부장에게 올라갑니다.",
+      "자리는 다섯이 쓰고, 아래 빈 책상 세 개가 예비석이에요."
+    ]},
+    spare: { who: "🪑", cls: "face blue", lines: [
+      "앞쪽 아래 빈 책상 세 개 — 예비석이에요.",
+      "모니터 없이 의자와 작은 화분만 두었어요.",
+      "새 피클 비서가 오면 여기 앉아 같이 일합니다.",
+      "지금은 다섯이 쓰고 셋을 비워 둔 8석이에요."
+    ]},
     lounge: { who: "☕", cls: "face lounge", lines: [
-      "여긴 공유 라운지예요. 소파·푸프·테이블 다 같이 써요.",
+      "여긴 공유 라운지예요. 소파·러그·고양이 자리까지 같이 써요.",
       "따뜻한 코코아 한 잔. 민초가 타 줬어요.",
       "일이 안 풀릴 땐 여기 앉아 숨 한 번 고르세요.",
-      "간식은 오늘치만. 남기면 내일 또 챙겨 둘게요."
-    ]},
-    routine: { who: "👥", cls: "face blue", lines: [
-      "공동 회의실이에요. 규리·민초·뷰노·밤비·Cue 다섯 비서가 여기서 맞춰요.",
-      "분담은 여기서 한 번에 정리해요. 규리 부장=총괄·최종 제작, 민초 과장=롱폼·1차 검수, 사원=자료·초안·팩트체크.",
-      "사원 초안은 새벽 3시, 부장 최종본은 3시 30분, 대표님 보고는 6시 30분이에요."
-    ]},
-    adsp: { who: "📚", cls: "face lounge", lines: [
-      "책장엔 공부 교재가 꽂혀 있어요. 지금 1주차 Day 5까지 봤습니다.",
-      "하루 30~40분이면 70일 안에 한 바퀴예요.",
-      "오늘 키워드는 빅데이터 가치 산정의 어려움, 데이터 사이언스 구성요소."
+      "라운지 옆 트래커 탭에서 준비 상황을 볼 수 있어요."
     ]},
     chat: { who: "💬", cls: "face mint", lines: [
       "합동 채팅방이에요. 규리·민초·Cue·밤비·뷰노·사장님이 같은 방에서 이야기해요.",
@@ -2054,11 +1365,6 @@ body.no-motion .pin::before{animation:none}
       "오른쪽 위 🔍 크게 보기를 누르면 방이 화면을 꽉 채워요.",
       "@규리 @민초 @Cue처럼 부르면 이름이 파랗게 표시돼요.",
       "공개 웹앱이라 민감한 정보는 남기지 말아 주세요."
-    ]},
-    guest: { who: "🤝", cls: "face blue", lines: [
-      "여긴 협력 비서석이에요. 뷰노·밤비·Cue가 앉는 작은 책상 자리예요.",
-      "채팅방에서 🟣 Cue나 손님·협력비서를 고르고 이름을 적으면 그 이름으로 남아요.",
-      "필요한 일은 여기서 나눠서 처리해요. 답장·공지로 이어서 말하면 돼요."
     ]}
   };
   var curKey = "red", curIdx = 0;
@@ -2118,7 +1424,7 @@ body.no-motion .pin::before{animation:none}
 
   /* ---------- tabs ---------- */
   var tabs = $$("#tabs button");
-  var secs = ["office","chat","brief","growth","routine","adsp","track"];
+  var secs = ["office","chat","track"];
   function setCurrent(id){
     tabs.forEach(function(b){
       if(b.getAttribute("data-go") === id) b.setAttribute("aria-current","true");
@@ -2151,69 +1457,81 @@ body.no-motion .pin::before{animation:none}
 
   /* ---------- room sheet ---------- */
   var ROOMS = {
-    brief: {
-      ic: "ㄱ", tone: "", title: "규리 책상", sub: "브리핑 · 오늘의 정리", go: "brief", goLabel: "브리핑 전체 보기",
+    ceo: {
+      ic: "👑", tone: "gold", title: "대표님 집무실", sub: "최종 승인 · 방향 결정",
       lines: [
-        "12/03 · 크몽 28쪽 교차 검수 반영 완료",
-        "12/05(토) · 안시성 롱폼 확인 후 업로드",
-        "구독자 25명 · 공개 영상 18편 · 블로그 30편",
-        "관심 종목 한 줄 · IONQ $28.79 (+3.23%) · JOBY $3.88 (-5.13%)"
+        "유리벽 안쪽 가장 높은 자리 — 결재선의 시작",
+        "부장 보고는 06:30, 사원 초안은 새벽 03:00에 올라와요",
+        "예비석 3개는 새 비서가 오면 대표님이 배정"
+      ]
+    },
+    brief: {
+      ic: "🔴", tone: "", title: "규리 부장 자리", sub: "총괄 · 최종 제작 · 보고 · 1석",
+      lines: [
+        "상단 부장 구역 — 대표님 바로 아래",
+        "03:30 최종 제작 → 06:30 대표님 보고",
+        "블로그·쇼츠·롱폼 최종 검수까지 맡아요"
       ]
     },
     growth: {
-      ic: "ㅁ", tone: "mint", title: "민초 책상", sub: "성장판 · 채널 지표", go: "growth", goLabel: "성장판 보기",
+      ic: "🟢", tone: "mint", title: "민초 과장 자리", sub: "1차 검수 · 주 1회 롱폼 · 1석",
       lines: [
-        "유튜브 구독자 25명 · 공개 영상 18편",
-        "12/02 쇼츠 조회 · 김인문 410회 · 비담 133회",
-        "블로그 누적 30편 · 클립은 오늘 1편 준비",
-        "추천 채널 ‘기묘한 실화(@aljja_lab)’ 등록 완료"
+        "중간 과장석 — 사원 초안을 가장 먼저 봅니다",
+        "주 1회 8분 롱폼 기획·자료 담당",
+        "이벤트는 비로그인 범위에서만 찾아요"
       ]
     },
-    routine: {
-      ic: "◷", tone: "blue", title: "공동 회의실 · 협력 비서석", sub: "루틴 · 하루 순서를 같이 맞추는 자리", go: "routine", goLabel: "루틴 보기",
+    staff1: {
+      ic: "🌸", tone: "blue", title: "밤비 사원 자리", sub: "사원석 1 · 전열 왼쪽",
       lines: [
-        "규리 부장·민초 과장·밤비·뷰노·Cue 사원 5인이 함께 씁니다",
-        "03:00 사원 초안 → 03:30 규리 부장 최종 제작 → 06:30 대표님 보고",
-        "07:40 건강 루틴 · 10:30 이벤트 · 20:00 저녁 점검",
-        "월·목 14:00 해외 일정 최저가만 따로 확인"
+        "새벽 03:00 이슈 연계 · 홍보 아이디어",
+        "A/B 훅과 고정 댓글 제안을 맡아요",
+        "초안은 과장 검수를 거쳐 부장에게 올라갑니다"
       ]
     },
-    adsp: {
-      ic: "📚", tone: "gold", title: "책장", sub: "ADsP · 공부 자리", go: "adsp", goLabel: "ADsP 보기",
+    staff2: {
+      ic: "🔵", tone: "blue", title: "뷰노 사원 자리", sub: "사원석 2 · 전열 가운데",
       lines: [
-        "1주차 Day 5 · 1과목 데이터의 이해",
-        "오늘 키워드 · 빅데이터 가치 산정 · 데이터 사이언스 3요소",
-        "진도 5 / 70일차 (7.1%)"
+        "영상 최종 검수 · 아이디어 담당",
+        "최종본 전 공동 검토를 맡아요",
+        "팩트체크 기준은 사내 규칙 제4원칙"
+      ]
+    },
+    staff3: {
+      ic: "🟣", tone: "blue", title: "Cue 사원 자리", sub: "사원석 3 · 전열 오른쪽",
+      lines: [
+        "자료 조사 · 초안 · 팩트체크",
+        "새벽 03:00 초안 마감을 지켜요",
+        "채팅방에서 🟣 Cue로 말을 걸 수 있어요"
+      ]
+    },
+    spare: {
+      ic: "🪑", tone: "gold", title: "예비석 × 3", sub: "새 비서 대기 자리",
+      lines: [
+        "앞쪽 아래 빈 책상 3개 — 모니터 없이 의자·화분만",
+        "새 피클 비서가 오면 여기 앉아 같이 일해요",
+        "가동 5 + 예비 3 = 총 8석"
       ]
     },
     track: {
-      ic: "☕", tone: "mint", title: "공유 라운지", sub: "누구나 10분 · 준비 상황", go: "track", goLabel: "트래커 보기",
+      ic: "☕", tone: "mint", title: "공유 라운지", sub: "누구나 10분 · 준비 상황",
+      go: "track", goLabel: "트래커 보기",
       lines: [
-        "소파·푸프·테이블·스탠드 — 비서 누구나 쓰는 자리",
+        "소파·러그·고양이 자리 — 비서 누구나 쓰는 자리",
         "10분 앉아 숨 고르고 다시 시작",
-        "해외 일정은 최저가 비교 중 · 연말 문화 일정은 예약 오픈만 보면 돼요",
-        "주간 롱폼은 1편 완료 · 12/05 안시성 편을 기다리는 중",
+        "준비 상황은 트래커 탭에서 한 번에 봐요",
         "크몽 전자책 28쪽은 검수 완료 · 가격만 정하면 등록"
       ]
     },
     chat: {
-      ic: "💬", tone: "mint", title: "합동 채팅방", sub: "실시간 · 부장 · 과장 · 사원 5인 · 대표님", go: "chat", goLabel: "채팅방 열기",
+      ic: "💬", tone: "mint", title: "합동 채팅방", sub: "실시간 · 부장 · 과장 · 사원 5인 · 대표님",
+      go: "chat", goLabel: "채팅방 열기",
       lines: [
         "링크를 아는 사람이면 같은 방에서 실시간으로 이야기해요",
         "발신자 칩으로 사장님·규리·민초·Cue·손님을 골라 보내요",
         "말풍선 이름 옆에 부장·과장·사원 배지가 붙어요",
         "🔍 크게 보기를 누르면 화면을 꽉 채워 읽을 수 있어요",
-        "@규리 @민초 @Cue @전체 로 부르면 이름이 강조돼요",
         "공개 웹앱이라 연락처·주소·금융·건강 정보는 넣지 않습니다"
-      ]
-    },
-    guest: {
-      ic: "🤝", tone: "blue", title: "협력 비서석", sub: "뷰노 · 어머님 비서 · 손님", go: "chat", goLabel: "채팅방에서 인사하기",
-      lines: [
-        "규리·민초 책상 옆, 작은 책상 두 자리 — 다른 피클 비서가 앉는 자리예요",
-        "뷰노(보라)·밤비·Cue·어머님 비서가 함께 앉는 자리예요",
-        "채팅방에서 🟣 Cue 또는 🌸 손님·협력비서를 고르고 이름칸에 자기 이름을 적으면 그 이름으로 남아요",
-        "@뷰노 @밤비 @Cue 처럼 부르면 이름이 강조되고, ↩ 답장 · 📌 공지로 이어서 말해요"
       ]
     }
   };
@@ -2237,11 +1555,18 @@ body.no-motion .pin::before{animation:none}
       li.textContent = t;
       sheetList.appendChild(li);
     });
-    sheetGo.innerHTML = r.goLabel + ' <span aria-hidden="true">→</span>';
-    sheetGo.onclick = function(){
-      closeSheet();
-      setTimeout(function(){ goTo(r.go); }, 180);
-    };
+    var goTarget = r.go && document.getElementById(r.go);
+    if(goTarget){
+      sheetGo.hidden = false;
+      sheetGo.innerHTML = r.goLabel + ' <span aria-hidden="true">→</span>';
+      sheetGo.onclick = function(){
+        closeSheet();
+        setTimeout(function(){ goTo(r.go); }, 180);
+      };
+    }else{
+      sheetGo.hidden = true;
+      sheetGo.onclick = null;
+    }
     if(VOICE[key]) speak(key);
     document.body.classList.add("sheet-open");
     sheet.setAttribute("aria-hidden","false");
@@ -2974,7 +2299,7 @@ body.no-motion .pin::before{animation:none}
 
 
   /* ---------- dashboard sync (Firebase → 저장본 → 내장 폴백) ----------
-     /dashboard.json 한 덩어리만 바꾸면 브리핑·성장판·루틴이 새로고침에 반영됩니다.
+     /dashboard.json 한 덩어리만 바꾸면 트래커가 새로고침에 반영됩니다.
      읽기 순서: Firebase 실시간 → 같은 사이트 ./dashboard.json → HTML에 심은 기본값.
   ------------------------------------------------------------------ */
   var DASH = null;
@@ -3016,202 +2341,6 @@ body.no-motion .pin::before{animation:none}
     r.appendChild(span);
     r.appendChild(dNode("em", "", it.date || ""));
     return r;
-  }
-
-  function renderBrief(b){
-    if(!b) return;
-    if(b.stamp) dText("briefStamp", b.stamp);
-    dRich(dEl("briefLead"), b.lead);
-
-    var wx = dEl("wxRows");
-    if(wx && b.weather && b.weather.length){
-      dClear(wx);
-      b.weather.forEach(function(w){
-        var r = dNode("div", "wxrow");
-        r.appendChild(dNode("div", "p", w.place));
-        var n = dNode("div", "n", w.now);
-        if(w.feel) n.appendChild(dNode("small", "", w.feel));
-        r.appendChild(n);
-        r.appendChild(dNode("div", "h", w.high));
-        r.appendChild(dNode("div", "m", w.note));
-        wx.appendChild(r);
-      });
-    }
-
-    var mk = dEl("mktRows");
-    if(mk && b.market && b.market.length){
-      dClear(mk);
-      b.market.forEach(function(m){
-        var r = dNode("div", "mktrow");
-        r.appendChild(dNode("span", "nm", m.name));
-        r.appendChild(dNode("span", "vl", m.value));
-        r.appendChild(dNode("span", "ch" + (m.up === false ? " down" : ""), m.chg || ""));
-        mk.appendChild(r);
-      });
-    }
-
-    var tk = dEl("tickerRows");
-    if(tk && b.tickers && b.tickers.length){
-      dClear(tk);
-      b.tickers.forEach(function(t){
-        var r = dNode("div", "mk");
-        r.appendChild(dNode("span", "tag", "종목"));
-        r.appendChild(dNode("span", "nm", t.nm));
-        var px = dNode("span", "px", (t.px || "") + " ");
-        px.appendChild(dNode("span", t.up === false ? "down" : "up", t.chg || ""));
-        r.appendChild(px);
-        tk.appendChild(r);
-      });
-    }
-    dRich(dEl("opinion"), b.opinion);
-
-    var sc = dEl("todaySchedule");
-    if(sc && b.schedule && b.schedule.length){
-      dClear(sc);
-      b.schedule.forEach(function(it){
-        var li = dNode("li", it.state || "");
-        li.appendChild(dNode("span", "when" + (it.state ? " " + it.state : ""), it.time));
-        var body = dNode("div", "body");
-        body.appendChild(dNode("div", "t", it.title));
-        if(it.note) body.appendChild(dNode("div", "d", it.note));
-        li.appendChild(body);
-        sc.appendChild(li);
-      });
-    }
-
-    var ck = dEl("todayChecks");
-    if(ck && b.checks && b.checks.length){
-      dClear(ck);
-      b.checks.forEach(function(c){
-        var lab = dNode("label", "check");
-        var inp = document.createElement("input");
-        inp.type = "checkbox";
-        inp.setAttribute("data-key", c.key);
-        if(c.done) inp.checked = true;
-        lab.appendChild(inp);
-        lab.appendChild(dNode("span", "", c.text));
-        ck.appendChild(lab);
-      });
-      bindChecks(ck);
-    }
-
-    var dd = dEl("ddayRows");
-    if(dd && b.dday && b.dday.length){
-      dClear(dd);
-      b.dday.forEach(function(d){
-        var row = dNode("div", "drow");
-        var date = dNode("div", "date");
-        date.appendChild(dNode("b", "", d.date));
-        date.appendChild(dNode("span", "", d.week));
-        row.appendChild(date);
-        var what = dNode("div", "what", d.what);
-        if(d.small) what.appendChild(dNode("small", "", d.small));
-        row.appendChild(what);
-        var chip = dNode("span", "dchip" + (d.cls ? " " + d.cls : ""), d.chip);
-        if(d.dday) chip.setAttribute("data-dday", d.dday);
-        row.appendChild(chip);
-        dd.appendChild(row);
-      });
-    }
-  }
-
-  function renderGrowth(g){
-    if(!g) return;
-    if(g.stamp) dText("growthStamp", g.stamp);
-    var y = g.youtube || {};
-    dText("ytSubs", y.subs);
-    dText("ytLong", y.longCount);
-    dText("ytShorts", y.shortCount);
-    var bar = dEl("ytBar");
-    if(bar && typeof y.subs === "number"){
-      var goal = y.goal || 100;
-      var pct = Math.max(0, Math.min(100, Math.round(y.subs / goal * 100)));
-      bar.setAttribute("data-p", pct);
-      var fill = bar.querySelector("i");
-      if(fill) fill.style.width = pct + "%";
-    }
-    dText("ytBarLabel", (y.subs != null ? y.subs : "") + " / " + (y.goal || 100));
-
-    var lr = dEl("ytLongRows");
-    if(lr && y.longform){
-      dClear(lr);
-      y.longform.forEach(function(it){ lr.appendChild(dLinkedRow(it)); });
-    }
-    var sr = dEl("ytShortRows");
-    if(sr && y.shorts){
-      dClear(sr);
-      y.shorts.forEach(function(it){ sr.appendChild(dLinkedRow(it)); });
-    }
-    dRich(dEl("ytNote"), y.note);
-
-    var bl = g.blog || {};
-    dText("blogTotal", bl.total);
-    dText("blogBarL", bl.barL);
-    dText("blogBarR", bl.barR);
-    dRich(dEl("blogNote"), bl.recent ? "최근 글 · " + bl.recent : "");
-
-    var cl = g.clip || {};
-    dText("clipToday", cl.today);
-    dText("clipCat", cl.category);
-    var cr = dEl("clipRows");
-    if(cr && cl.rows){
-      dClear(cr);
-      cl.rows.forEach(function(it){ cr.appendChild(dLinkedRow(it)); });
-    }
-    dRich(dEl("clipNote"), cl.note);
-  }
-
-  function renderRoutine(r){
-    if(!r) return;
-    if(r.stamp) dText("routineStamp", r.stamp);
-    var list = dEl("routineList");
-    if(list && r.slots){
-      dClear(list);
-      r.slots.forEach(function(s){
-        var li = dNode("li");
-        li.appendChild(dNode("span", "when", s.time));
-        var body = dNode("div", "body");
-        body.appendChild(dNode("div", "t", s.title));
-        if(s.desc) body.appendChild(dNode("div", "d", s.desc));
-        li.appendChild(body);
-        list.appendChild(li);
-      });
-      (r.extra || []).forEach(function(s){
-        var li = dNode("li", "extra");
-        li.appendChild(dNode("span", "when", s.time));
-        var body = dNode("div", "body");
-        body.appendChild(dNode("div", "t", s.title));
-        if(s.desc) body.appendChild(dNode("div", "d", s.desc));
-        li.appendChild(body);
-        list.appendChild(li);
-      });
-    }
-    var once = dEl("weekOnce");
-    if(once && r.weekOnce){
-      dClear(once);
-      r.weekOnce.forEach(function(it){
-        var li = dNode("li");
-        li.appendChild(dNode("span", "ci", it.ic || "•"));
-        var box = dNode("div");
-        box.appendChild(dNode("b", "", it.title));
-        if(it.small) box.appendChild(dNode("small", "", it.small));
-        li.appendChild(box);
-        once.appendChild(li);
-      });
-    }
-    var co = dEl("collabList");
-    if(co && r.collab){
-      dClear(co);
-      r.collab.forEach(function(it){
-        var li = dNode("li");
-        li.appendChild(dNode("span", "ci", it.ic || "•"));
-        var box = dNode("div");
-        box.appendChild(dNode("b", "", it.title));
-        if(it.small) box.appendChild(document.createTextNode(it.small));
-        li.appendChild(box);
-        co.appendChild(li);
-      });
-    }
   }
 
   function renderTrack(list){
@@ -3267,11 +2396,8 @@ body.no-motion .pin::before{animation:none}
     if(s && label) s.textContent = "최신화 " + label;
   }
   function applyDash(d, kind){
-    if(!d || !d.briefing || !d.growth || !d.routine) return false;
+    if(!d) return false;
     try{
-      renderBrief(d.briefing);
-      renderGrowth(d.growth);
-      renderRoutine(d.routine);
       if(d.tracker) renderTrack(d.tracker);
       setSync(kind, d.updatedLabel || d.version || "");
       return true;
@@ -3295,7 +2421,7 @@ body.no-motion .pin::before{animation:none}
         return applyDash(d, "repo");
       }).catch(function(){ return false; });
     }).then(function(ok){
-      if(!ok && DASH) applyDash(DASH, "embed");
+      if(!ok && DASH && DASH.tracker) applyDash(DASH, "embed");
       fillBars(document);
     });
   }
@@ -3307,7 +2433,7 @@ body.no-motion .pin::before{animation:none}
       dashSub = true;
       firebase.database().ref("dashboard").on("value", function(snap){
         var d = snap.val();
-        if(d && d.briefing && applyDash(d, "live")) dashLive = true;
+        if(d && applyDash(d, "live")) dashLive = true;
       }, function(){ /* 읽기 권한이 없으면 내장/저장본 값을 그대로 씁니다 */ });
     }catch(e){}
   }
