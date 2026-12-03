@@ -1,481 +1,125 @@
 {
-  "version": "2026-12-03T06:35:00+09:00",
-  "updatedLabel": "2026-12-03 06:35",
-  "briefing": {
-    "stamp": "2026-12-03 06:30",
-    "lead": "오전 9시까지 **이슬비**, 10시 이후 맑아져요. 크몽 전자책 28쪽 **교차 검수 반영**을 마쳤고, 오늘은 **비담 팩트체크 쇼츠**를 만드는 날입니다.",
-    "weather": [
-      {
-        "place": "안양 갈산동",
-        "now": "11°C",
-        "feel": "체감 11°C",
-        "high": "최고 12°C",
-        "note": "오전 9시까지 이슬비 · 13시 이후 맑음 · 미세먼지 보통"
-      },
-      {
-        "place": "남양주 진접읍",
-        "now": "9°C",
-        "feel": "",
-        "high": "최고 11°C",
-        "note": "이슬비 · 12시 이후 맑음 · 미세먼지 보통"
-      }
-    ],
-    "market": [
-      {
-        "name": "다우",
-        "value": "51,257.32",
-        "chg": "+0.63%",
-        "up": true
-      },
-      {
-        "name": "S&P500",
-        "value": "7,401.26",
-        "chg": "-0.04%",
-        "up": false
-      },
-      {
-        "name": "나스닥",
-        "value": "24,689.01",
-        "chg": "-0.45%",
-        "up": false
-      },
-      {
-        "name": "코스피",
-        "value": "5,348.86",
-        "chg": "+1.22%",
-        "up": true
-      },
-      {
-        "name": "원/달러",
-        "value": "1,326.75원",
-        "chg": "",
-        "up": null
-      }
-    ],
-    "tickers": [
-      {
-        "nm": "IONQ",
-        "px": "$28.79",
-        "chg": "+3.23%",
-        "up": true
-      },
-      {
-        "nm": "JOBY",
-        "px": "$3.88",
-        "chg": "-5.13%",
-        "up": false
-      }
-    ],
-    "opinion": "다우만 7거래일 연속 올랐고, 반도체(-2.59%)가 나스닥을 눌렀어요. IONQ는 프리마켓 -3.8%에서 반전해 20일선($27.44) 위를 지켰지만 50일선($33.21) 아래라 추격보다 확인이 먼저입니다. JOBY는 방어주 로테이션 매도로 5% 넘게 밀렸어요. 12/4 고용보고서와 12/8~9 FOMC를 앞두고 변동성은 커질 수 있습니다.",
-    "schedule": [
-      {
-        "time": "03:00",
-        "title": "새벽 협동 제작",
-        "note": "블로그 1편 + 비담 팩트체크 쇼츠 제작",
-        "state": "done"
-      },
-      {
-        "time": "06:30",
-        "title": "아침 브리핑 확인",
-        "note": "밤새 만든 결과물 점검 · 오늘 일정·시장 한 줄",
-        "state": "now"
-      },
-      {
-        "time": "07:40",
-        "title": "평일 건강 루틴",
-        "note": "출근 전 물 한 잔 · 가벼운 스트레칭",
-        "state": ""
-      },
-      {
-        "time": "10:30",
-        "title": "오전 이벤트 · 혜택",
-        "note": "응모·포인트·무료체험·퀴즈 정답 한 묶음",
-        "state": ""
-      },
-      {
-        "time": "20:00",
-        "title": "댓글 · 성과 점검 + ADsP Day 5",
-        "note": "유튜브·클립 숫자 확인하고 30~40분 공부",
-        "state": ""
-      }
-    ],
-    "checks": [
-      {
-        "key": "dash-kmong-check",
-        "text": "크몽 전자책 28쪽 교차 검수 반영",
-        "done": true
-      },
-      {
-        "key": "dash-shorts-bidam-fact",
-        "text": "비담 팩트체크 쇼츠 제작·검증",
-        "done": false
-      },
-      {
-        "key": "dash-clip-challenge",
-        "text": "네이버 클립 #오늘클립챌린지 업로드",
-        "done": false
-      },
-      {
-        "key": "dash-adsp-day5",
-        "text": "ADsP 1주차 Day 5 공부",
-        "done": false
-      },
-      {
-        "key": "dash-comment-pin",
-        "text": "댓글 고정 (고급 기능 인증 후)",
-        "done": false
-      },
-      {
-        "key": "dash-ansiseong",
-        "text": "안시성 롱폼 본편 도착 확인 → 12/05",
-        "done": false
-      }
-    ],
-    "dday": [
-      {
-        "date": "12/03",
-        "week": "목",
-        "what": "오늘 쇼츠 1편 공개",
-        "small": "비담 팩트체크 · 유튜브·클립 동시",
-        "chip": "오늘",
-        "cls": "soon",
-        "dday": "2026-12-03"
-      },
-      {
-        "date": "12/04",
-        "week": "금",
-        "what": "경기 통큰 세일 시작",
-        "small": "지역화폐 최대 20% 페이백 · 예산 소진 시 종료",
-        "chip": "D-1",
-        "cls": "soon",
-        "dday": "2026-12-04"
-      },
-      {
-        "date": "12/05",
-        "week": "토",
-        "what": "안시성 롱폼 확인·업로드",
-        "small": "본편 도착 여부 확인 후 바로",
-        "chip": "D-2",
-        "cls": "soon",
-        "dday": "2026-12-05"
-      },
-      {
-        "date": "12/08",
-        "week": "월",
-        "what": "FOMC 금리 결정",
-        "small": "관심 종목 변동성만 체크",
-        "chip": "D-5",
-        "cls": "prog",
-        "dday": "2026-12-08"
-      },
-      {
-        "date": "12/12",
-        "week": "토",
-        "what": "연말 문화 일정 예약",
-        "small": "예약 오픈 시각만 확인",
-        "chip": "D-9",
-        "cls": "prog",
-        "dday": "2026-12-12"
-      }
-    ]
-  },
-  "growth": {
-    "stamp": "2026-12-03 06:30",
-    "youtube": {
-      "name": "삼남매아빠의 이야기창고",
-      "subs": 25,
-      "goal": 100,
-      "longCount": 3,
-      "shortCount": 18,
-      "longform": [
-        {
-          "date": "11/28",
-          "title": "고연무와 김춘추 · 첫 8분 다큐",
-          "url": ""
-        },
-        {
-          "date": "11/29",
-          "title": "을지문덕 살수대첩",
-          "url": ""
-        },
-        {
-          "date": "12/02",
-          "title": "문무왕 · 매소성과 기벌포 · 7회",
-          "url": "https://youtu.be/kz8EwtXjH90"
-        }
-      ],
-      "shorts": [
-        {
-          "date": "12/02",
-          "title": "674년 김인문 책봉 · 410회",
-          "url": "https://youtube.com/shorts/fu9wHBMpfG8"
-        },
-        {
-          "date": "12/02",
-          "title": "비담의 난 10일의 비밀 · 133회",
-          "url": "https://youtube.com/shorts/iGK0-VhbfkM"
-        }
-      ],
-      "note": "추천 채널 ‘기묘한 실화(@aljja_lab)’는 Shorts 바로 아래에 등록돼 있어요. 다음 롱폼은 12/05(토) 안시성 편, 오늘은 비담 팩트체크 쇼츠를 만드는 중입니다."
-    },
-    "blog": {
-      "total": 30,
-      "today": 1,
-      "recent": "AI 비서 무료 전자책 16쪽 배포",
-      "barL": "12/01 전자책 글 발행 완료",
-      "barR": "오늘 1편 준비"
-    },
-    "clip": {
-      "today": 0,
-      "category": "인문·교양",
-      "rows": [
-        {
-          "date": "12/02",
-          "title": "674년 김인문 책봉",
-          "url": "https://naver.me/G0pv7sHh"
-        },
-        {
-          "date": "12/02",
-          "title": "비담의 난 10일의 비밀",
-          "url": "https://naver.me/FWT5b3qR"
-        }
-      ],
-      "note": "유튜브 쇼츠를 그대로 다시 올려 블로그 유입에 쓰는 채널이에요. 오늘은 #오늘클립챌린지 조건에 맞춰 비담 팩트체크 편을 올릴 예정입니다. AI 활용 표시 ON · 광고·협찬 OFF."
-    }
-  },
-  "routine": {
-    "stamp": "5개 슬롯 · 12/03 기준",
-    "slots": [
-      {
-        "time": "03:00",
-        "title": "새벽 협동 제작",
-        "desc": "03:00~03:30 · 밤비가 역사 이슈·소재 후보를 정리 → 블로그 1편 + 비담 팩트체크 쇼츠 제작 · 뷰노·밤비·민초 공동 피드백 후 최종본"
-      },
-      {
-        "time": "06:30",
-        "title": "아침 브리핑",
-        "desc": "밤새 만든 결과물 확인 + 오늘 일정·시장 한 줄"
-      },
-      {
-        "time": "07:40",
-        "title": "평일 건강 루틴",
-        "desc": "출근 전 몸 챙기는 시간 · 물 한 잔과 가벼운 스트레칭"
-      },
-      {
-        "time": "10:30",
-        "title": "오전 이벤트 · 혜택",
-        "desc": "응모·포인트·무료체험·퀴즈 정답까지 한 묶음"
-      },
-      {
-        "time": "20:00",
-        "title": "저녁 통합 점검",
-        "desc": "유튜브·클립 댓글과 성과 확인 + ADsP Day 5 30~40분"
-      }
-    ],
-    "extra": [
-      {
-        "time": "월·목 14:00",
-        "title": "해외 일정 최저가 확인",
-        "desc": "최저가와 무료취소 조건만 따로 확인 (주 2회)"
-      }
-    ],
-    "weekOnce": [
-      {
-        "ic": "🎬",
-        "title": "12/05(토) 안시성 롱폼 확인·업로드",
-        "small": "본편 도착 여부 확인 후 바로"
-      },
-      {
-        "ic": "💳",
-        "title": "12/04(금) 09:00 경기 통큰 세일",
-        "small": "지역화폐 최대 20% 페이백 · 예산 소진 시 종료"
-      },
-      {
-        "ic": "📊",
-        "title": "12/08~09 FOMC",
-        "small": "관심 종목 변동성만 체크"
-      }
-    ],
-    "collab": [
-      {
-        "ic": "ㄱ",
-        "title": "규리",
-        "small": "브리핑 · 블로그 · 종합 정리"
-      },
-      {
-        "ic": "ㅁ",
-        "title": "민초",
-        "small": "주 1회 8분 롱폼 · 상호 피드백"
-      },
-      {
-        "ic": "ㅂ",
-        "title": "뷰노",
-        "small": "영상 최종 검수 · 아이디어"
-      },
-      {
-        "ic": "🌙",
-        "title": "밤비",
-        "small": "03:00 이슈 연계 · 홍보 아이디어"
-      },
-      {
-        "ic": "🌸",
-        "title": "어머님 비서",
-        "small": "안시성 롱폼 제작"
-      }
-    ]
-  },
+  "version": "2026-12-04T06:30:00+09:00",
+  "updatedLabel": "2026-12-04 06:30",
   "tracker": [
     {
-      "icon": "📚",
-      "title": "크몽 전자책 등록",
-      "chip": "검수 완료",
+      "icon": "📝",
+      "title": "블로그 · 연말정산 미리보기",
+      "chip": "초안 완료",
       "cls": "prog",
-      "meta": "AI 비서실 전자책 28쪽 교차 검수 반영 완료 · 가격과 표지 표기만 정하면 등록",
-      "pct": 80,
+      "meta": "3,654자 원고와 지브리풍 이미지 3장 초안 완성 · 네이버 로그인이 풀려 발행·임시저장만 대기",
+      "pct": 70,
       "barCls": "b3",
-      "barL": "검수·수정 완료",
-      "barR": "80%",
+      "barL": "원고·이미지 초안 완성",
+      "barR": "70%",
       "checks": [
         {
-          "key": "kmong-check",
-          "text": "28쪽 교차 검수·수정 반영",
+          "key": "blog-tax-draft",
+          "text": "원고 3,654자 작성",
           "done": true
         },
         {
-          "key": "kmong-price",
-          "text": "가격 정하기 (단일 PDF 9,900 vs 19,900원)",
+          "key": "blog-tax-img",
+          "text": "이미지 3장(지브리풍·웹용) 제작",
+          "done": true
+        },
+        {
+          "key": "blog-tax-login",
+          "text": "네이버 로그인 다시 연결",
           "done": false
         },
         {
-          "key": "kmong-cover",
-          "text": "표지·판권 표기 결정",
-          "done": false
-        },
-        {
-          "key": "kmong-submit",
-          "text": "크몽에 등록 제출",
+          "key": "blog-tax-publish",
+          "text": "임시저장 후 발행",
           "done": false
         }
       ]
     },
     {
       "icon": "🎬",
-      "title": "주간 롱폼",
-      "chip": "1편 완료",
-      "cls": "done",
-      "meta": "12/02 문무왕 편 공개 → 다음은 12/05 안시성 편",
-      "pct": 66,
-      "barCls": "b2",
-      "barL": "이번 주 롱폼 1 / 2편",
-      "barR": "66%",
+      "title": "유튜브 쇼츠 2편",
+      "chip": "렌더 대기",
+      "cls": "prog",
+      "meta": "김진주 팩트체크 · 의자왕 '만약에' 각 45초 · 대본·자막·메타 완성 · 이미지 생성 크레딧 소진으로 렌더만 대기",
+      "pct": 65,
+      "barCls": "b3",
+      "barL": "대본·자막·메타 완성",
+      "barR": "65%",
       "checks": [
         {
-          "key": "long-munmu",
-          "text": "문무왕 편 공개 업로드",
+          "key": "shorts-script",
+          "text": "대본 2편 작성(각 45초)",
           "done": true
         },
         {
-          "key": "long-ansiseong",
-          "text": "안시성 본편 도착 확인 (12/05)",
+          "key": "shorts-srt",
+          "text": "자막 파일 2편 내보내기",
+          "done": true
+        },
+        {
+          "key": "shorts-render",
+          "text": "이미지·컷 렌더(크레딧 충전 또는 기존 이미지)",
           "done": false
         },
         {
-          "key": "long-thumb",
-          "text": "썸네일·설명란·고정 댓글 점검",
+          "key": "shorts-upload",
+          "text": "유튜브·클립 동시 업로드",
           "done": false
         }
       ]
     },
     {
-      "icon": "✈️",
-      "title": "해외 일정 준비",
-      "chip": "비교 중",
+      "icon": "🎥",
+      "title": "롱폼 협업 · 기묘한 실화 EP.06",
+      "chip": "승인 대기",
       "cls": "prog",
-      "meta": "최저가와 무료취소 조건만 계속 확인 · 날짜는 공개하지 않아요",
-      "pct": 60,
+      "meta": "8분 26초 최종본 수신 · 검수 4가지 반영 완료 · 토요일 오전 업로드 승인만 남았어요",
+      "pct": 85,
       "barCls": "b3",
-      "barL": "항공 · 숙소 후보 추리는 중",
-      "barR": "60%",
+      "barL": "최종본 수신",
+      "barR": "85%",
       "checks": [
         {
-          "key": "trip2-air",
-          "text": "항공 최저가 3곳 비교하기",
+          "key": "long-ep06-get",
+          "text": "EP.06 최종본 수신(8분 26초)",
+          "done": true
+        },
+        {
+          "key": "long-ep06-review",
+          "text": "검수 4가지 반영 확인",
+          "done": true
+        },
+        {
+          "key": "long-ep06-thumb",
+          "text": "썸네일·설명란·고정 댓글 점검",
           "done": false
         },
         {
-          "key": "trip2-hotel",
-          "text": "숙소 후보 3곳 추리기",
-          "done": false
-        },
-        {
-          "key": "trip2-route",
-          "text": "동선 순서 정리하기",
-          "done": false
-        },
-        {
-          "key": "trip2-book",
-          "text": "무료취소 조건 확인 후 예약",
+          "key": "long-ep06-upload",
+          "text": "토요일 오전 업로드 승인",
           "done": false
         }
       ]
     },
     {
-      "icon": "🔁",
-      "title": "채널 상호 홍보",
-      "chip": "등록 완료",
+      "icon": "🎁",
+      "title": "이벤트 · 체험단 기록",
+      "chip": "124건 유지",
       "cls": "done",
-      "meta": "기묘한 실화(@aljja_lab)와 추천 채널 상호 등록",
+      "meta": "누적 124건 기록 유지 · 오늘 새 응모·혜택은 아침 브리핑에서 한 묶음으로 정리해요",
       "pct": 100,
       "barCls": "b2",
-      "barL": "추천 채널 등록",
+      "barL": "누적 기록",
       "barR": "완료",
       "checks": [
         {
-          "key": "promo-home",
-          "text": "채널 홈 추천 채널 등록",
+          "key": "event-total",
+          "text": "누적 124건 기록 유지",
           "done": true
         },
         {
-          "key": "promo-desc",
-          "text": "새 영상 설명란에 소개 넣기",
-          "done": false
-        },
-        {
-          "key": "promo-blog",
-          "text": "블로그에서 서로 소개하기",
-          "done": false
-        }
-      ]
-    },
-    {
-      "icon": "🏛️",
-      "title": "연말 문화 일정 예약",
-      "chip": "준비",
-      "cls": "prog",
-      "meta": "예약 오픈 시각만 미리 확인해 두면 됩니다",
-      "pct": 0,
-      "barCls": "",
-      "barL": "",
-      "barR": "",
-      "checks": [
-        {
-          "key": "culture-open",
-          "text": "예약 오픈 시각 확인",
-          "done": false
-        },
-        {
-          "key": "culture-time",
-          "text": "시간대 후보 2개 정하기",
-          "done": false
-        },
-        {
-          "key": "culture-book",
-          "text": "예약 진행하고 캘린더에 등록",
-          "done": false
-        },
-        {
-          "key": "culture-cancel",
-          "text": "무료취소 기한 메모해 두기",
+          "key": "event-today",
+          "text": "오늘 신규 응모·포인트 확인",
           "done": false
         }
       ]
