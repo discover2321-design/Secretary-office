@@ -1861,19 +1861,19 @@ body.no-motion .pin::before{animation:none}
     });
     if(lockBtn) lockBtn.addEventListener("click", function(){
       if(!activeRoomId){ lockShow(); return; }
-      if(Date.now() - lockArmedAt < 3200){ lockArmedAt = 0; if(lockArmedTimer) clearTimeout(lockArmedTimer); lockNow(); return; }
+      if(Date.now() - lockArmedAt < 10000){ lockArmedAt = 0; if(lockArmedTimer) clearTimeout(lockArmedTimer); lockNow(); return; }
       lockArmedAt = Date.now();
       lockBtn.classList.add("armed");
       if(lockIcon) lockIcon.textContent = "🔓";
       lockBtn.title = "한 번 더 누르면 잠깁니다";
       if(lockArmedTimer) clearTimeout(lockArmedTimer);
       lockArmedTimer = setTimeout(function(){
-        if(Date.now() - lockArmedAt < 3100) return;
+        if(Date.now() - lockArmedAt < 9900) return;
         lockArmedAt = 0;
         lockBtn.classList.remove("armed");
         if(lockIcon) lockIcon.textContent = "🔒";
         lockBtn.title = "잠그기";
-      }, 3300);
+      }, 10100);
     });
   })();
   var SENDERS = {
