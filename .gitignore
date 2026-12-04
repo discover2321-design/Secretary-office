@@ -1,6 +1,14 @@
-# GitHub Pages에 올릴 파일은 index.html, dashboard.json, office-bg.png 세 개입니다.
+# GitHub Pages에 올릴 파일만 허용 (나머지는 전부 무시)
 *
 !.gitignore
 !index.html
 !dashboard.json
 !office-bg.png
+!blog-copy.html
+!blog-copy.json
+!blog-images/
+!blog-images/*.jpg
+!blog-copy-video/
+!blog-copy-video/*.mp4
+!blog-copy-video/*.jpg
+!blog-copy-video/*.png
