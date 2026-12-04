@@ -520,7 +520,7 @@ function renderClip(c){
       var r1 = el("div", "setrow");
       r1.appendChild(el("span", "k", "방송 정보태그"));
       r1.appendChild(el("span", "v", esc(st.broadcast)));
-      var tagPlain = (st.broadcast.match(/`([^`]+)`/) || [])[1];
+      var tagPlain = (st.broadcast.match(/`([^`]+)`/) || [])[1] || st.broadcast.split(/[\s(]/)[0];
       if(tagPlain){
         var mc = el("button", "minicopy", "복사");
         mc.type = "button";
