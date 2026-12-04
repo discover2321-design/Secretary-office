@@ -1,102 +1,102 @@
 {
-  "version": "2026-12-04T06:30:00+09:00",
-  "updatedLabel": "2026-12-04 06:30",
+  "version": "2026-12-05T08:00:00+09:00",
+  "updatedLabel": "2026-12-05 08:00",
   "tracker": [
     {
       "icon": "📝",
-      "title": "블로그 · 연말정산 미리보기",
-      "chip": "초안 완료",
+      "title": "블로그 · AI 단톡방 운영법",
+      "chip": "발행 대기",
       "cls": "prog",
-      "meta": "3,654자 원고와 지브리풍 이미지 3장 초안 완성 · 네이버 로그인이 풀려 발행·임시저장만 대기",
-      "pct": 70,
+      "meta": "12/5 원고 · 이미지 3장 · 검수 5건 반영 완료 · 복붙 페이지에서 네이버 발행만 남았어요",
+      "pct": 95,
       "barCls": "b3",
-      "barL": "원고·이미지 초안 완성",
-      "barR": "70%",
+      "barL": "복붙 페이지 준비 완료",
+      "barR": "95%",
       "checks": [
         {
-          "key": "blog-tax-draft",
-          "text": "원고 3,654자 작성",
+          "key": "blog-ai-draft",
+          "text": "원고 작성(목차·FAQ 구성)",
           "done": true
         },
         {
-          "key": "blog-tax-img",
-          "text": "이미지 3장(지브리풍·웹용) 제작",
+          "key": "blog-ai-img",
+          "text": "이미지 3장 제작·삽입",
           "done": true
         },
         {
-          "key": "blog-tax-login",
-          "text": "네이버 로그인 다시 연결",
-          "done": false
+          "key": "blog-ai-copy",
+          "text": "복붙 페이지 갱신(05:03 라이브)",
+          "done": true
         },
         {
-          "key": "blog-tax-publish",
-          "text": "임시저장 후 발행",
+          "key": "blog-ai-publish",
+          "text": "네이버 블로그 발행",
           "done": false
         }
       ]
     },
     {
       "icon": "🎬",
-      "title": "유튜브 쇼츠 2편",
-      "chip": "렌더 대기",
+      "title": "쇼츠 3종 · 매소성 · 기벌포 · 주필산",
+      "chip": "이미지 대기",
       "cls": "prog",
-      "meta": "김진주 팩트체크 · 의자왕 '만약에' 각 45초 · 대본·자막·메타 완성 · 이미지 생성 크레딧 소진으로 렌더만 대기",
-      "pct": 65,
+      "meta": "매소성·기벌포 완성본(46.5·43.5초)은 예비 보관 · 주필산(45.7초) 대본·음성·자막·메타 완료, 이미지 15컷만 모으면 조립",
+      "pct": 80,
       "barCls": "b3",
-      "barL": "대본·자막·메타 완성",
-      "barR": "65%",
+      "barL": "2편 완성 · 1편 조립 대기",
+      "barR": "80%",
       "checks": [
         {
-          "key": "shorts-script",
-          "text": "대본 2편 작성(각 45초)",
+          "key": "shorts-maeso",
+          "text": "매소성 완성본(46.5초 · 예비)",
           "done": true
         },
         {
-          "key": "shorts-srt",
-          "text": "자막 파일 2편 내보내기",
+          "key": "shorts-gibeolpo",
+          "text": "기벌포 완성본(43.5초 · 예비)",
           "done": true
         },
         {
-          "key": "shorts-render",
-          "text": "이미지·컷 렌더(크레딧 충전 또는 기존 이미지)",
-          "done": false
+          "key": "shorts-jupil-script",
+          "text": "주필산 대본·음성·자막·메타 완료",
+          "done": true
         },
         {
-          "key": "shorts-upload",
-          "text": "유튜브·클립 동시 업로드",
+          "key": "shorts-jupil-img",
+          "text": "주필산 이미지 15컷 모으기(1~8컷 도착)",
           "done": false
         }
       ]
     },
     {
       "icon": "🎥",
-      "title": "롱폼 협업 · 기묘한 실화 EP.06",
-      "chip": "승인 대기",
+      "title": "롱폼 협업 · 안시성 · 기묘한 실화",
+      "chip": "업로드 확인",
       "cls": "prog",
-      "meta": "8분 26초 최종본 수신 · 검수 4가지 반영 완료 · 토요일 오전 업로드 승인만 남았어요",
+      "meta": "안시성 8분 본편은 09:00 입수 확인 예정 · 기묘한 실화 EP.06은 오전 업로드 확인 · EP.07은 제목·썸네일까지 공동 검수 완료",
       "pct": 85,
       "barCls": "b3",
-      "barL": "최종본 수신",
+      "barL": "검수 · 업로드 확인 단계",
       "barR": "85%",
       "checks": [
         {
-          "key": "long-ep06-get",
-          "text": "EP.06 최종본 수신(8분 26초)",
-          "done": true
-        },
-        {
           "key": "long-ep06-review",
-          "text": "검수 4가지 반영 확인",
+          "text": "EP.06 최종본 · 검수 4건 반영 확인",
           "done": true
         },
         {
-          "key": "long-ep06-thumb",
-          "text": "썸네일·설명란·고정 댓글 점검",
+          "key": "long-ep07-review",
+          "text": "EP.07 공동 검수(제목·썸네일·팩트)",
+          "done": true
+        },
+        {
+          "key": "long-ansisung",
+          "text": "안시성 본편 입수 확인(09:00)",
           "done": false
         },
         {
           "key": "long-ep06-upload",
-          "text": "토요일 오전 업로드 승인",
+          "text": "EP.06 업로드 확인",
           "done": false
         }
       ]
@@ -104,9 +104,9 @@
     {
       "icon": "🎁",
       "title": "이벤트 · 체험단 기록",
-      "chip": "124건 유지",
+      "chip": "128건 기록",
       "cls": "done",
-      "meta": "누적 124건 기록 유지 · 오늘 새 응모·혜택은 아침 브리핑에서 한 묶음으로 정리해요",
+      "meta": "누적 128건 기록 유지 · 새벽 비로그인 3건 응모 완료 · 09:30 오전 통합 루틴에서 5만 원 이상 체험단(림포디아·파블로) 확인",
       "pct": 100,
       "barCls": "b2",
       "barL": "누적 기록",
@@ -114,12 +114,17 @@
       "checks": [
         {
           "key": "event-total",
-          "text": "누적 124건 기록 유지",
+          "text": "누적 128건 기록 유지",
           "done": true
         },
         {
-          "key": "event-today",
-          "text": "오늘 신규 응모·포인트 확인",
+          "key": "event-dawn",
+          "text": "새벽 비로그인 3건 응모 완료",
+          "done": true
+        },
+        {
+          "key": "event-0930",
+          "text": "09:30 오전 통합 루틴(체험단·포인트)",
           "done": false
         }
       ]
