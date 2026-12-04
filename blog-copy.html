@@ -178,7 +178,7 @@ h1{font-size:23px;line-height:1.32;margin:10px 0 4px;letter-spacing:-.5px}
     <span class="eyebrow">📋 원클릭 복붙</span>
     <h1>오늘 올릴 글, 버튼만 눌러서</h1>
     <p class="sub" id="subline">불러오는 중…</p>
-    <div class="steps">
+    <div class="steps" id="steps">
       <span>1 제목 복사</span><span>2 이미지 저장</span><span>3 본문 복사</span><span>4 태그 복사</span>
     </div>
   </div>
@@ -349,7 +349,7 @@ function renderBlog(d){
     img.addEventListener("error", function(){ img.style.background = "#fdeceb"; });
     box.appendChild(img);
     var m = el("div", "imgmeta");
-    m.appendChild(el("div", "who", "이미지 " + esc(im.name) + (im.name === "1" ? " · 대표" : "")));
+    m.appendChild(el("div", "who", "이미지 " + esc(im.name)));
     m.appendChild(el("div", "where", "넣는 자리 · " + esc(im.label)));
     var a = el("a", "btn ghost small save", "⬇ 저장");
     a.setAttribute("href", im.src);
@@ -573,12 +573,15 @@ function setTab(tab){
   $("#paneBlog").style.display = tab === "blog" ? "" : "none";
   $("#paneClip").style.display = tab === "clip" ? "" : "none";
   var bar = $("#barBtn");
+  var steps = $("#steps");
   if(tab === "blog"){
     bar.className = "btn primary";
     bar.innerHTML = "📋 서식 포함 본문 복사";
+    steps.innerHTML = "<span>1 제목 복사</span><span>2 이미지 저장</span><span>3 본문 복사</span><span>4 태그 복사</span>";
   } else {
     bar.className = "btn violet";
     bar.innerHTML = "📝 1편 설명 복사";
+    steps.innerHTML = "<span>1 제목 복사</span><span>2 설명 복사</span><span>3 설정 맞추기</span><span>4 영상 선택</span>";
   }
   try { history.replaceState(null, "", "#" + tab); } catch(e){}
 }
