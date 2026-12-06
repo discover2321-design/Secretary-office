@@ -1,35 +1,35 @@
 {
-  "version": "2026-12-06T08:00:00+09:00",
-  "updatedLabel": "2026-12-06 08:00",
+  "version": "2026-12-07T06:30:00+09:00",
+  "updatedLabel": "2026-12-07 06:30",
   "tracker": [
     {
       "icon": "📝",
-      "title": "블로그 · 비서실 관찰일기 1편",
+      "title": "블로그 · 에너지바우처 (월·수·금 주 3회)",
       "chip": "발행 대기",
       "cls": "prog",
-      "meta": "원고(2,776자) · 16:9 이미지 3장 · 복붙 페이지(05:04 라이브) 완료 · 네이버 앱 발행만 남았어요",
+      "meta": "원고(3,322자) · 이미지 7장 · 복붙 페이지(05:10 라이브) 완료 · 네이버 앱 발행만 남았어요",
       "pct": 95,
       "barCls": "b3",
       "barL": "복붙 페이지 준비 완료",
       "barR": "95%",
       "checks": [
         {
-          "key": "blog-diary-draft",
-          "text": "관찰일기 1편 원고 작성(SEO·허브 반영)",
+          "key": "blog-voucher-draft",
+          "text": "2026 에너지바우처 원고 작성(SEO·개인흔적 배제)",
           "done": true
         },
         {
-          "key": "blog-diary-img",
-          "text": "16:9 이미지 3장 제작·삽입",
+          "key": "blog-voucher-img",
+          "text": "이미지 7장(AI 3 + 인포그래픽 4) 구성",
           "done": true
         },
         {
-          "key": "blog-diary-copy",
-          "text": "복붙 페이지 갱신(05:04 라이브)",
+          "key": "blog-voucher-copy",
+          "text": "복붙 페이지 갱신(05:10 라이브)",
           "done": true
         },
         {
-          "key": "blog-diary-publish",
+          "key": "blog-voucher-publish",
           "text": "네이버 블로그 발행",
           "done": false
         }
@@ -37,94 +37,89 @@
     },
     {
       "icon": "🎬",
-      "title": "쇼츠 2종 · 허수아비 연 · 온군해",
+      "title": "쇼츠 2종 · 백제 성씨 · 계백 탄현",
       "chip": "업로드 대기",
       "cls": "prog",
-      "meta": "〈문무〉 맞춤 쇼츠 1편(45.43초)·2편(45.79초) 완성 및 클립 복붙 반영 · 2편 사료 길이 확인 후 업로드",
+      "meta": "AI 이미지 다이어트(6~8장+사료카드) 반영 · 12/7 쇼츠 2편 + 612년 살수대첩 샘플 업로드 확인 대기",
       "pct": 90,
       "barCls": "b3",
       "barL": "2편 제작 · 클립 페이지 완료",
       "barR": "90%",
       "checks": [
         {
-          "key": "shorts-yushin",
-          "text": "1편 647 허수아비 연 완성(45.43초)",
+          "key": "shorts-baekje",
+          "text": "1편 백제 귀족 성씨 완성(42.17초)",
           "done": true
         },
         {
-          "key": "shorts-ongunhae",
-          "text": "2편 648 온군해 완성(45.79초)",
+          "key": "shorts-tanhyeon",
+          "text": "2편 계백 탄현 만약에 완성(46.50초)",
           "done": true
         },
         {
           "key": "shorts-clip-copy",
-          "text": "클립 복붙 페이지 갱신(05:26 라이브)",
+          "text": "클립 복붙 페이지 갱신(05:30 라이브)",
           "done": true
         },
         {
           "key": "shorts-upload",
-          "text": "유튜브 · 클립 업로드",
+          "text": "유튜브 · 클립 업로드(확인 후 진행)",
           "done": false
         }
       ]
     },
     {
       "icon": "🎥",
-      "title": "롱폼 협업 · 안시성 · 기묘한 실화",
-      "chip": "링크 대기",
+      "title": "롱폼 · 기묘한 실화 EP.09 검수",
+      "chip": "업로드 대기",
       "cls": "prog",
-      "meta": "안시성(8분 13.8초) 썸네일·메타·자막 확정(본편 링크 대기) · EP.08 검수 완료 · EP.06 업로드 확인",
+      "meta": "안시성 8분 롱폼 공개 완료 · 기묘한 실화 EP.09(클라이브 웨어링, 46.83초) 최종 교차 검수 통과(18:00 예약 예정)",
       "pct": 90,
       "barCls": "b3",
-      "barL": "확정본 수령 · 링크 대기",
+      "barL": "EP.09 교차 검수 완료",
       "barR": "90%",
       "checks": [
         {
-          "key": "long-ansisung-meta",
-          "text": "안시성 썸네일·메타·자막 확정본 수령",
+          "key": "long-ansisung-pub",
+          "text": "안시성 8분 롱폼 유튜브 공개 완료",
           "done": true
         },
         {
-          "key": "long-ep08-review",
-          "text": "기묘한 실화 EP.08 최종 검수",
+          "key": "long-ep09-review",
+          "text": "기묘한 실화 EP.09 최종 교차 검수 통과",
           "done": true
         },
         {
-          "key": "long-ansisung-mp4",
-          "text": "안시성 본편 공유 링크 수령",
-          "done": false
-        },
-        {
-          "key": "long-ep06-upload",
-          "text": "EP.06 업로드 확인",
+          "key": "long-tue-18",
+          "text": "화요일 18:00 사원 롱폼 초안 취합",
           "done": false
         }
       ]
     },
     {
       "icon": "🎁",
-      "title": "이벤트 · 체험단 · 공모전",
+      "title": "이벤트 · 공모전 · 공모주",
       "chip": "진행 중",
       "cls": "prog",
-      "meta": "파도파도 설문 접수 및 서해구 공모전 보완 회신 완료 · 09:30 오전 통합 루틴에서 트래커 동기화 예정",
+      "meta": "이노보테라퓨틱스 철회 · 마더스제약(12/8~9) 등 이번 주 공모주 점검 · 09:30 오전 통합 루틴 예정",
       "pct": 80,
       "barCls": "b2",
-      "barL": "주말 마감 건 점검",
+      "barL": "오늘 마감 건 점검",
       "barR": "80%",
       "checks": [
         {
-          "key": "event-padopado",
-          "text": "인천문화재단 파도파도 설문 접수",
-          "done": true
-        },
-        {
-          "key": "event-seohae",
-          "text": "서해구 고객 공모전 보완 회신",
+          "key": "event-ipo-check",
+          "text": "이번 주 공모주·철회 일정 확인",
           "done": true
         },
         {
           "key": "event-0930",
-          "text": "09:30 오전 통합 루틴(트래커 동기화)",
+          "text": "09:30 오전 통합 루틴(오늘 마감 건 정리)",
+          "done": false
+        },
+        {
+          "key": "event-contest-list",
+          "text": "2호 통합프로젝트 공모전 후보 정리",
           "done": false
         }
       ]
