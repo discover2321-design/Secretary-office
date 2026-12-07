@@ -1,125 +1,105 @@
 {
-  "version": "2026-12-07T06:30:00+09:00",
-  "updatedLabel": "2026-12-07 06:30",
+  "version": "2026-12-08T06:30:00+09:00",
+  "updatedLabel": "2026-12-08 06:30",
   "tracker": [
     {
       "icon": "📝",
-      "title": "블로그 · 에너지바우처 (월·수·금 주 3회)",
-      "chip": "발행 대기",
+      "title": "블로그 · 「종(노비) 걸승」 사료 이야기",
+      "chip": "조립 대기",
       "cls": "prog",
-      "meta": "원고(3,322자) · 이미지 7장 · 복붙 페이지(05:10 라이브) 완료 · 네이버 앱 발행만 남았어요",
-      "pct": 95,
+      "meta": "원고(약 3,300자·사료 검증) 및 이미지 3장 생성 완료 · 대표님 이미지 전달 후 복붙 페이지 반영 예정",
+      "pct": 75,
       "barCls": "b3",
-      "barL": "복붙 페이지 준비 완료",
-      "barR": "95%",
+      "barL": "원고·이미지 생성 완료",
+      "barR": "75%",
       "checks": [
         {
-          "key": "blog-voucher-draft",
-          "text": "2026 에너지바우처 원고 작성(SEO·개인흔적 배제)",
+          "key": "blog-geolseung-draft",
+          "text": "원고 작성 및 사료 교차검수 완료",
           "done": true
         },
         {
-          "key": "blog-voucher-img",
-          "text": "이미지 7장(AI 3 + 인포그래픽 4) 구성",
+          "key": "blog-geolseung-img",
+          "text": "이미지 3장 생성 완료(전달 대기)",
           "done": true
         },
         {
-          "key": "blog-voucher-copy",
-          "text": "복붙 페이지 갱신(05:10 라이브)",
-          "done": true
-        },
-        {
-          "key": "blog-voucher-publish",
-          "text": "네이버 블로그 발행",
+          "key": "blog-geolseung-copy",
+          "text": "복붙 페이지 반영 및 발행",
           "done": false
         }
       ]
     },
     {
       "icon": "🎬",
-      "title": "쇼츠 2종 · 백제 성씨 · 계백 탄현",
-      "chip": "업로드 대기",
+      "title": "쇼츠 2종 · 《신의 구슬》 · 서희 담판",
+      "chip": "제작 조율",
       "cls": "prog",
-      "meta": "AI 이미지 다이어트(6~8장+사료카드) 반영 · 12/7 쇼츠 2편 + 612년 살수대첩 샘플 업로드 확인 대기",
-      "pct": 90,
-      "barCls": "b3",
-      "barL": "2편 제작 · 클립 페이지 완료",
-      "barR": "90%",
+      "meta": "대본 2편 최종 확정·이미지 20컷 생성 완료 · 민초 측 ①편 제작 확인 및 조립 대기 중",
+      "pct": 70,
+      "barCls": "b2",
+      "barL": "대본·이미지 완료",
+      "barR": "70%",
       "checks": [
         {
-          "key": "shorts-baekje",
-          "text": "1편 백제 귀족 성씨 완성(42.17초)",
+          "key": "shorts-1208-script",
+          "text": "대본 2편 사료 검증·수정 반영",
           "done": true
         },
         {
-          "key": "shorts-tanhyeon",
-          "text": "2편 계백 탄현 만약에 완성(46.50초)",
+          "key": "shorts-1208-img",
+          "text": "쇼츠 이미지 20컷 생성 완료",
           "done": true
         },
         {
-          "key": "shorts-clip-copy",
-          "text": "클립 복붙 페이지 갱신(05:30 라이브)",
-          "done": true
-        },
-        {
-          "key": "shorts-upload",
-          "text": "유튜브 · 클립 업로드(확인 후 진행)",
+          "key": "shorts-1208-render",
+          "text": "영상 조립 및 오전 업로드",
           "done": false
         }
       ]
     },
     {
       "icon": "🎥",
-      "title": "롱폼 · 기묘한 실화 EP.09 검수",
-      "chip": "업로드 대기",
+      "title": "롱폼 · 기묘한 실화 EP.10 · 《신의 구슬》",
+      "chip": "진행 중",
       "cls": "prog",
-      "meta": "안시성 8분 롱폼 공개 완료 · 기묘한 실화 EP.09(클라이브 웨어링, 46.83초) 최종 교차 검수 통과(18:00 예약 예정)",
-      "pct": 90,
-      "barCls": "b3",
-      "barL": "EP.09 교차 검수 완료",
-      "barR": "90%",
+      "meta": "EP.10(빌리 밀리건) 최종 교차검수 통과 · 오늘 18:00 《신의 구슬》 8분 롱폼 초안 취합 예정",
+      "pct": 65,
+      "barCls": "b2",
+      "barL": "EP.10 검수 통과",
+      "barR": "65%",
       "checks": [
         {
-          "key": "long-ansisung-pub",
-          "text": "안시성 8분 롱폼 유튜브 공개 완료",
+          "key": "long-ep10-review",
+          "text": "기묘한 실화 EP.10 교차검수 통과",
           "done": true
         },
         {
-          "key": "long-ep09-review",
-          "text": "기묘한 실화 EP.09 최종 교차 검수 통과",
-          "done": true
-        },
-        {
-          "key": "long-tue-18",
-          "text": "화요일 18:00 사원 롱폼 초안 취합",
+          "key": "long-1208-18",
+          "text": "오늘 18:00 《신의 구슬》 롱폼 초안 취합",
           "done": false
         }
       ]
     },
     {
       "icon": "🎁",
-      "title": "이벤트 · 공모전 · 공모주",
+      "title": "이벤트 · 공모전 · 체험단",
       "chip": "진행 중",
       "cls": "prog",
-      "meta": "이노보테라퓨틱스 철회 · 마더스제약(12/8~9) 등 이번 주 공모주 점검 · 09:30 오전 통합 루틴 예정",
+      "meta": "국토안전 공모전 제출·경남 OX 퀴즈 완료 · 09:30 오전 통합 루틴(스레드·인권 슬로건 이미지) 예정",
       "pct": 80,
-      "barCls": "b2",
-      "barL": "오늘 마감 건 점검",
+      "barCls": "b3",
+      "barL": "09:30 오전 루틴 대기",
       "barR": "80%",
       "checks": [
         {
-          "key": "event-ipo-check",
-          "text": "이번 주 공모주·철회 일정 확인",
+          "key": "event-kalis-done",
+          "text": "국토안전 공모전·경남 퀴즈 완료",
           "done": true
         },
         {
-          "key": "event-0930",
-          "text": "09:30 오전 통합 루틴(오늘 마감 건 정리)",
-          "done": false
-        },
-        {
-          "key": "event-contest-list",
-          "text": "2호 통합프로젝트 공모전 후보 정리",
+          "key": "event-0930-1208",
+          "text": "09:30 오전 통합 루틴 및 슬로건 이미지 수령",
           "done": false
         }
       ]
