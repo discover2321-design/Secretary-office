@@ -251,5 +251,25 @@
     "x_caption": "993년 서희가 소손녕 담판에 실패했다면, 조정이 택하려던 길은 서경 할양이었습니다. 그 뒤는 기록에 없습니다.\nhttps://tinyurl.com/samnammae-hub\n#서희 #고려사 #역사만약에"
    }
   ]
- }
+ },
+ "images": [
+  {
+   "name": "1",
+   "src": "blog-images/2026-12-08-1.jpg",
+   "label": "1. 드라마의 출발점 앞 (대표 이미지)",
+   "after": 8
+  },
+  {
+   "name": "2",
+   "src": "blog-images/2026-12-08-2.jpg",
+   "label": "3. 사료가 말하지 않은 것 앞",
+   "after": 17
+  },
+  {
+   "name": "3",
+   "src": "blog-images/2026-12-08-3.jpg",
+   "label": "5. 오늘 이 기록을 읽는 법 앞",
+   "after": 24
+  }
+ ]
 }
