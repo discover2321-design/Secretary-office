@@ -256,7 +256,7 @@
   {
    "name": "1",
    "src": "blog-images/2026-12-08-1.jpg",
-   "label": "1. 드라마의 출발점 앞 (대표 이미지)",
+   "label": "도입부 / 1. 드라마의 출발점 앞 (대표 이미지)",
    "after": 8
   },
   {
@@ -267,18 +267,30 @@
   },
   {
    "name": "3",
+   "src": "blog-images/2026-12-08-6.jpg",
+   "label": "2. 사료가 말한 것 중간 (조정 윤허)",
+   "after": 14
+  },
+  {
+   "name": "4",
    "src": "blog-images/2026-12-08-2.jpg",
    "label": "3. 사료가 말하지 않은 것 앞",
    "after": 17
   },
   {
-   "name": "4",
+   "name": "5",
    "src": "blog-images/2026-12-08-5.jpg",
-   "label": "4. 걸승의 서원 앞",
+   "label": "4. 걸승의 서원 앞 (이동 경로)",
    "after": 20
   },
   {
-   "name": "5",
+   "name": "6",
+   "src": "blog-images/2026-12-08-7.jpg",
+   "label": "4. 걸승의 서원 중간",
+   "after": 22
+  },
+  {
+   "name": "7",
    "src": "blog-images/2026-12-08-3.jpg",
    "label": "5. 오늘 이 기록을 읽는 법 앞",
    "after": 24
