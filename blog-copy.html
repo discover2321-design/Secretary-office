@@ -511,6 +511,25 @@ function renderClip(c){
     });
     card.appendChild(db);
 
+    if(it.tiktok_caption){
+      var tkb = el("button", "btn ghost", "📱 틱톡 캡션 복사");
+      tkb.type = "button";
+      tkb.style.marginTop = "8px";
+      tkb.addEventListener("click", function(){
+        copyPlain(it.tiktok_caption, "클립 " + it.no + " 틱톡 캡션이 복사됐어요!");
+      });
+      card.appendChild(tkb);
+    }
+    if(it.x_caption){
+      var xcb = el("button", "btn ghost", "𝕏 X(트위터) 캡션 복사");
+      xcb.type = "button";
+      xcb.style.marginTop = "8px";
+      xcb.addEventListener("click", function(){
+        copyPlain(it.x_caption, "클립 " + it.no + " X 캡션이 복사됐어요!");
+      });
+      card.appendChild(xcb);
+    }
+
     /* 설정 */
     var st = it.settings || {};
     var setbox = el("div", "setbox");
