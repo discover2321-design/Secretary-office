@@ -261,12 +261,24 @@
   },
   {
    "name": "2",
+   "src": "blog-images/2026-12-08-4.jpg",
+   "label": "2. 사료가 말한 것 앞 (낙산사)",
+   "after": 11
+  },
+  {
+   "name": "3",
    "src": "blog-images/2026-12-08-2.jpg",
    "label": "3. 사료가 말하지 않은 것 앞",
    "after": 17
   },
   {
-   "name": "3",
+   "name": "4",
+   "src": "blog-images/2026-12-08-5.jpg",
+   "label": "4. 걸승의 서원 앞",
+   "after": 20
+  },
+  {
+   "name": "5",
    "src": "blog-images/2026-12-08-3.jpg",
    "label": "5. 오늘 이 기록을 읽는 법 앞",
    "after": 24
