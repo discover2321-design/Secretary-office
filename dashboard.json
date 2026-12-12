@@ -33,13 +33,13 @@
     {
       "icon": "✍️",
       "title": "토요일 블로그 · 안시성주 양만춘",
-      "chip": "복붙 대기",
-      "cls": "prog",
+      "chip": "발행 완료",
+      "cls": "done",
       "meta": "「안시성주 양만춘, 왜 삼국사기엔 이름이 없을까?」 3,625자 · 이미지 8장(AI 4 + 카드 4)",
-      "pct": 90,
-      "barCls": "b1",
-      "barL": "원고·이미지 8장·blog-copy 완료",
-      "barR": "90%",
+      "pct": 100,
+      "barCls": "b2",
+      "barL": "블로그·네이버 클립 업로드 완료",
+      "barR": "100%",
       "checks": [
         {
           "key": "blog-1212-text",
@@ -53,8 +53,8 @@
         },
         {
           "key": "blog-1212-pub",
-          "text": "blog-copy.html 복붙 발행 대기",
-          "done": false
+          "text": "블로그·네이버 클립 발행 완료",
+          "done": true
         }
       ]
     },
