@@ -102,13 +102,13 @@ h1{font-size:23px;line-height:1.32;margin:10px 0 4px;letter-spacing:-.5px}
 .pv.open .pv-head .caret{transform:rotate(90deg)}
 .pv-body{display:none;margin-top:12px;font-size:13.5px;line-height:1.75;color:#39424d;word-break:keep-all}
 .pv.open .pv-body{display:block}
-.pv-body .h2{font-size:16px;font-weight:800;color:var(--navy);margin:20px 0 9px;line-height:1.4}
+.pv-body .h2{font-size:16px;font-weight:800;color:#0b4f8a;background:#eaf3fb;display:inline-block;padding:3px 8px;border-radius:6px;margin:20px 0 9px;line-height:1.4}
 .pv-body .h2.first{margin-top:6px}
-.pv-body .subh{font-size:14px;font-weight:800;color:var(--navy);margin:17px 0 7px}
+.pv-body .subh{font-size:14px;font-weight:800;color:#1b6b53;background:#e8f6f0;display:inline-block;padding:2px 7px;border-radius:6px;margin:17px 0 7px}
 .pv-body p{margin:0 0 12px}
 .pv-body .li{margin:0 0 3px;font-size:13.5px}
-.pv-body .q{font-weight:800;color:var(--navy);margin:16px 0 5px}
-.pv-body .note{margin:4px 0 12px}
+.pv-body .q{font-weight:800;color:#8a4b08;background:#fff6db;display:inline-block;padding:2px 7px;border-radius:6px;margin:16px 0 5px}
+.pv-body .note{margin:6px 0 12px;background:#f6f7f9;padding:8px 10px;border-radius:8px;color:#333d4b}
 .pv-body .url{color:#0b5aa5;word-break:break-all}
 .pv-body .related{font-size:12.5px;color:#5d6874;word-break:break-all}
 .slot{display:flex;align-items:center;gap:9px;border:1.5px dashed #cdd8e2;border-radius:13px;
@@ -278,10 +278,11 @@ function copyRich(html, plain, okMsg){
     else copyPlain(plain, "본문(순수 텍스트)이 복사됐어요");
   }
   if(navigator.clipboard && window.ClipboardItem && navigator.clipboard.write){
+    var fullHtml = '<!DOCTYPE html><html><head><meta charset="utf-8"></head><body><!--StartFragment-->' + html + '<!--EndFragment--></body></html>';
     var item;
     try {
       item = new ClipboardItem({
-        "text/html": new Blob([html], {type:"text/html"}),
+        "text/html": new Blob([fullHtml], {type:"text/html"}),
         "text/plain": new Blob([plain], {type:"text/plain"})
       });
     } catch(e) { fallback(); return; }
@@ -294,20 +295,46 @@ function copyRich(html, plain, okMsg){
 }
 
 /* ───────── 본문 HTML/텍스트 만들기 ───────── */
-var STYLE = {
-  h2:      "font-size:19px;font-weight:700;color:#004e82;line-height:1.45;margin:30px 0 14px;letter-spacing:-0.3px;",
-  subh:    "font-size:17px;font-weight:700;color:#004e82;line-height:1.5;margin:26px 0 11px;",
-  p:       "font-size:15px;line-height:1.85;color:#222222;margin:0 0 18px;",
-  li:      "font-size:15px;line-height:1.8;color:#222222;margin:0 0 5px;",
-  q:       "font-size:15px;font-weight:700;color:#004e82;line-height:1.6;margin:26px 0 7px;",
-  note:    "font-size:15px;line-height:1.8;color:#222222;margin:8px 0 18px;",
-  url:     "font-size:15px;line-height:1.7;color:#0b5aa5;margin:0 0 16px;",
-  related: "font-size:14px;line-height:1.7;color:#555555;margin:2px 0 16px;"
+var BLOCK_WRAP = {
+  h2:      "margin:28px 0 12px;line-height:1.45;",
+  subh:    "margin:24px 0 10px;line-height:1.5;",
+  p:       "margin:0 0 18px;line-height:1.85;",
+  li:      "margin:0 0 6px;line-height:1.8;",
+  q:       "margin:24px 0 7px;line-height:1.6;",
+  note:    "margin:8px 0 18px;line-height:1.8;background-color:#f6f7f9;padding:10px 12px;",
+  url:     "margin:0 0 16px;line-height:1.7;",
+  related: "margin:2px 0 16px;line-height:1.7;"
 };
+var SPAN_STYLE = {
+  h2:      "font-size:19px;font-weight:700;color:#0b4f8a;background-color:#eaf3fb;",
+  subh:    "font-size:17px;font-weight:700;color:#1b6b53;background-color:#e8f6f0;",
+  p:       "font-size:15px;color:#222222;",
+  li:      "font-size:15px;color:#222222;",
+  q:       "font-size:15px;font-weight:700;color:#8a4b08;background-color:#fff6db;",
+  note:    "font-size:14.5px;color:#333d4b;",
+  url:     "font-size:15px;color:#0b5aa5;",
+  related: "font-size:14px;color:#555555;"
+};
+function formatInlineRich(text){
+  var s = esc(text);
+  s = s.replace(/==([^=]+)==/g, '<span style="background-color:#fff3b0;color:#111111;">$1</span>');
+  s = s.replace(/\*\*([^*]+)\*\*/g, '<span style="font-weight:700;color:#111111;"><b>$1</b></span>');
+  return s;
+}
 function bodyHtml(blocks){
   return blocks.map(function(b){
-    var st = STYLE[b.t] || STYLE.p;
-    return '<p style="' + st + '">' + esc(b.text) + '</p>';
+    var t = b.t || "p";
+    var pw = BLOCK_WRAP[t] || BLOCK_WRAP.p;
+    var ss = SPAN_STYLE[t] || SPAN_STYLE.p;
+    var inner = formatInlineRich(b.text);
+    if(t === "h2" || t === "subh" || t === "q"){
+      inner = '<span style="' + ss + '"><b>' + inner + '</b></span>';
+    } else if(t === "url"){
+      inner = '<a href="' + esc(b.text) + '" style="color:#0b5aa5;text-decoration:underline;"><span style="' + ss + '">' + inner + '</span></a>';
+    } else {
+      inner = '<span style="' + ss + '">' + inner + '</span>';
+    }
+    return '<p style="' + pw + '">' + inner + '</p>';
   }).join("\n");
 }
 function bodyText(blocks){
