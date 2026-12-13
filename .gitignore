@@ -1,6 +1,7 @@
 # GitHub Pages에 올릴 파일만 허용 (나머지는 전부 무시)
 *
 !.gitignore
+!.nojekyll
 !index.html
 !dashboard.json
 !office-bg.png
