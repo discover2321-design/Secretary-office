@@ -1142,7 +1142,7 @@ body.no-motion .pin::before{animation:none}
     <div class="sec-head">
       <span class="num">3</span>
       <h2>일정 &amp; 프로젝트 트래커</h2>
-      <span class="stamp">완료 2 · 진행 1</span>
+      <span class="stamp">진행 4</span>
     </div>
 
     <div id="trackList">
@@ -2674,6 +2674,13 @@ body.no-motion .pin::before{animation:none}
       }
       host.appendChild(card);
     });
+    var stampEl = document.querySelector("#track .sec-head .stamp");
+    if(stampEl){
+      var doneN = 0;
+      list.forEach(function(t){ if(t.cls === "done") doneN++; });
+      var progN = list.length - doneN;
+      stampEl.textContent = progN ? ((doneN ? "완료 " + doneN + " · " : "") + "진행 " + progN) : ("완료 " + doneN);
+    }
     bindChecks(host);
   }
 
