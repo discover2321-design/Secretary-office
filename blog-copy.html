@@ -388,12 +388,6 @@ function renderBlog(d){
       ev.preventDefault();
       var fname = safeName("블로그-" + d.date + "-" + im.name) + ".jpg";
       fetch(im.src).then(function(r){ return r.blob(); }).then(function(blob){
-        if(navigator.canShare && navigator.share){
-          var f = new File([blob], fname, {type: blob.type || "image/jpeg"});
-          if(navigator.canShare({files:[f]})){
-            return navigator.share({files:[f], title: fname}).catch(function(){});
-          }
-        }
         var u = URL.createObjectURL(blob);
         var tmp = document.createElement("a");
         tmp.href = u; tmp.download = fname;
@@ -613,12 +607,6 @@ function renderClip(c){
           if(!window.fetch) return;
           ev.preventDefault();
           fetch(url).then(function(r){ return r.blob(); }).then(function(blob){
-            if(navigator.canShare && navigator.share){
-              var f = new File([blob], fname, {type: blob.type || mime});
-              if(navigator.canShare({files:[f]})){
-                return navigator.share({files:[f], title: fname}).catch(function(){});
-              }
-            }
             var u = URL.createObjectURL(blob);
             var tmp = document.createElement("a");
             tmp.href = u; tmp.download = fname;
