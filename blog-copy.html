@@ -380,7 +380,27 @@ function renderBlog(d){
     m.appendChild(el("div", "where", "넣는 자리 · " + esc(im.label)));
     var a = el("a", "btn ghost small save", "⬇ 저장");
     a.setAttribute("href", im.src);
+    a.setAttribute("target", "_blank");
+    a.setAttribute("rel", "noopener");
     a.setAttribute("download", safeName("블로그-" + d.date + "-" + im.name) + ".jpg");
+    a.addEventListener("click", function(ev){
+      if(!window.fetch) return;
+      ev.preventDefault();
+      var fname = safeName("블로그-" + d.date + "-" + im.name) + ".jpg";
+      fetch(im.src).then(function(r){ return r.blob(); }).then(function(blob){
+        if(navigator.canShare && navigator.share){
+          var f = new File([blob], fname, {type: blob.type || "image/jpeg"});
+          if(navigator.canShare({files:[f]})){
+            return navigator.share({files:[f], title: fname}).catch(function(){});
+          }
+        }
+        var u = URL.createObjectURL(blob);
+        var tmp = document.createElement("a");
+        tmp.href = u; tmp.download = fname;
+        document.body.appendChild(tmp); tmp.click(); tmp.remove();
+        setTimeout(function(){ URL.revokeObjectURL(u); }, 4000);
+      }).catch(function(){ window.open(im.src, "_blank"); });
+    });
     m.appendChild(a);
     box.appendChild(m);
     list.appendChild(box);
@@ -584,14 +604,35 @@ function renderClip(c){
     /* 미디어 */
     if(it.video){
       var media = el("div", "media");
+      function bindSave(anchor, url, fname, mime){
+        anchor.setAttribute("href", url);
+        anchor.setAttribute("target", "_blank");
+        anchor.setAttribute("rel", "noopener");
+        anchor.setAttribute("download", fname);
+        anchor.addEventListener("click", function(ev){
+          if(!window.fetch) return;
+          ev.preventDefault();
+          fetch(url).then(function(r){ return r.blob(); }).then(function(blob){
+            if(navigator.canShare && navigator.share){
+              var f = new File([blob], fname, {type: blob.type || mime});
+              if(navigator.canShare({files:[f]})){
+                return navigator.share({files:[f], title: fname}).catch(function(){});
+              }
+            }
+            var u = URL.createObjectURL(blob);
+            var tmp = document.createElement("a");
+            tmp.href = u; tmp.download = fname;
+            document.body.appendChild(tmp); tmp.click(); tmp.remove();
+            setTimeout(function(){ URL.revokeObjectURL(u); }, 4000);
+          }).catch(function(){ window.open(url, "_blank"); });
+        });
+      }
       var va = el("a", "btn ghost small", "⬇ 영상 저장");
-      va.setAttribute("href", it.video);
-      va.setAttribute("download", safeName("클립-" + c.date + "-" + it.no) + ".mp4");
+      bindSave(va, it.video, safeName("클립-" + c.date + "-" + it.no) + ".mp4", "video/mp4");
       va.style.flex = "1";
       var ca = it.cover ? el("a", "btn ghost small", "⬇ 커버 저장") : null;
       if(ca){
-        ca.setAttribute("href", it.cover);
-        ca.setAttribute("download", safeName("클립커버-" + c.date + "-" + it.no) + ".jpg");
+        bindSave(ca, it.cover, safeName("클립커버-" + c.date + "-" + it.no) + ".jpg", "image/jpeg");
         ca.style.flex = "1";
       }
       media.appendChild(va);
