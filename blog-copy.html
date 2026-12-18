@@ -303,7 +303,8 @@ var BLOCK_WRAP = {
   q:       "margin:24px 0 7px;line-height:1.6;",
   note:    "margin:8px 0 18px;line-height:1.8;background-color:#f6f7f9;padding:10px 12px;",
   url:     "margin:0 0 16px;line-height:1.7;",
-  related: "margin:2px 0 16px;line-height:1.7;"
+  related: "margin:2px 0 16px;line-height:1.7;",
+  img:     "margin:4px 0 18px;line-height:1.7;"
 };
 var SPAN_STYLE = {
   h2:      "font-size:19px;font-weight:700;color:#0b4f8a;background-color:#eaf3fb;",
@@ -313,8 +314,14 @@ var SPAN_STYLE = {
   q:       "font-size:15px;font-weight:700;color:#8a4b08;background-color:#fff6db;",
   note:    "font-size:14.5px;color:#333d4b;",
   url:     "font-size:15px;color:#0b5aa5;",
-  related: "font-size:14px;color:#555555;"
+  related: "font-size:14px;color:#555555;",
+  img:     "font-size:14px;font-weight:700;color:#8a6a2f;background-color:#fbf3df;"
 };
+/* 사진 자리 블록 → 본문에 남기는 한 줄 (사진을 넣은 뒤 지우면 됨) */
+function blockLine(b){
+  if(b.t === "img") return "[사진 " + b.n + "] " + b.text + " — 여기에 사진 " + b.n + "을 넣고 이 줄은 지우세요";
+  return b.text;
+}
 function formatInlineRich(text){
   var s = esc(text);
   s = s.replace(/==([^=]+)==/g, '<span style="background-color:#fff3b0;color:#111111;">$1</span>');
@@ -326,7 +333,7 @@ function bodyHtml(blocks){
     var t = b.t || "p";
     var pw = BLOCK_WRAP[t] || BLOCK_WRAP.p;
     var ss = SPAN_STYLE[t] || SPAN_STYLE.p;
-    var inner = formatInlineRich(b.text);
+    var inner = formatInlineRich(blockLine(b));
     if(t === "h2" || t === "subh" || t === "q"){
       inner = '<span style="' + ss + '"><b>' + inner + '</b></span>';
     } else if(t === "url"){
@@ -341,7 +348,7 @@ function bodyText(blocks){
   var out = "", prev = null;
   blocks.forEach(function(b){
     if(prev !== null) out += (prev === "li" && b.t === "li") ? "\n" : "\n\n";
-    out += b.text;
+    out += blockLine(b);
     prev = b.t;
   });
   return out + "\n";
@@ -466,6 +473,8 @@ function renderPreview(d){
 
   var byAnchor = {};
   d.images.forEach(function(im){ (byAnchor[im.anchor] = byAnchor[im.anchor] || []).push(im); });
+  var byName = {};
+  d.images.forEach(function(im){ byName[im.name] = im; });
 
   function slot(im){
     var s = el("div", "slot");
@@ -478,7 +487,12 @@ function renderPreview(d){
 
   var firstH2 = true;
   d.blocks.forEach(function(b, i){
-    (byAnchor[i] || []).forEach(function(im){ body.appendChild(slot(im)); });
+    var here = byAnchor[i] || [];
+    here.forEach(function(im){ body.appendChild(slot(im)); });
+    if(b.t === "img"){
+      if(!here.length && byName[b.n]) body.appendChild(slot(byName[b.n]));
+      return;
+    }
     var cls = b.t;
     var node;
     if(b.t === "p"){ node = el("p", "", esc(b.text)); }
