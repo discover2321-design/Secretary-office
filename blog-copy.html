@@ -338,6 +338,11 @@ var CopyEngine = (function () {
     return s;
   }
 
+  /* 순수 텍스트용: ==강조== · **굵게** 표시는 글자만 남긴다 */
+  function plainLine(b) {
+    return blockLine(b).replace(/==([^=]+)==/g, "$1").replace(/\*\*([^*]+)\*\*/g, "$1");
+  }
+
   /* ── 표 ──
      블록에 "구분 | 내용" 처럼 | 로 나눈 줄이 이어지면 하나의 표로 묶는다.
      첫 줄은 머리행(th), 나머지는 값(td). {t:"table", head:[], rows:[[]]} 도 받는다. */
@@ -369,24 +374,39 @@ var CopyEngine = (function () {
     return b.t === "p" || b.t === "li" || b.t === undefined || b.t === null;
   }
 
-  /* 블록 배열 → [{t:"table", rows:[[..]]} | {t:"p", b:블록}] */
+  /* 블록 배열 → [{t:"table", rows:[[..]], at:[블록번호..]} | {t:"p", b:블록, at:[번호]}]
+     | 로 나눈 줄이 2줄 이상 이어지고 칸 수가 모두 같을 때만 표로 본다(문장 속 | 는 그냥 글자). */
   function groups(blocks) {
-    var out = [], i = 0, list = blocks || [];
+    var out = [], list = blocks || [], i = 0;
     while (i < list.length) {
-      var rows = isRowBlock(list[i]) ? blockRows(list[i]) : null;
-      if (rows) {
-        var all = [rows];
+      var b = list[i];
+      var isExplicit = !!(b && b.t === "table" && b.rows && b.rows.length);
+      if (isExplicit) {
+        out.push({ t: "table", rows: blockRows(b), at: [i] });
         i++;
-        while (i < list.length) {
-          var next = isRowBlock(list[i]) ? blockRows(list[i]) : null;
-          if (!next) break;
-          all.push(next);
-          i++;
-        }
-        out.push({ t: "table", rows: all });
         continue;
       }
-      out.push({ t: (list[i].t || "p"), b: list[i] });
+      var first = isRowBlock(b) ? pipeCells(b.text) : null;
+      if (first) {
+        var all = [first], at = [i], j = i + 1;
+        while (j < list.length) {
+          var r = isRowBlock(list[j]) ? pipeCells(list[j].text) : null;
+          if (!r) break;
+          all.push(r);
+          at.push(j);
+          j++;
+        }
+        var same = all.length >= 2;
+        for (var k = 1; k < all.length && same; k++) {
+          if (all[k].length !== all[0].length) same = false;
+        }
+        if (same) {
+          out.push({ t: "table", rows: all, at: at });
+          i = j;
+          continue;
+        }
+      }
+      out.push({ t: (b && b.t) || "p", b: b, at: [i] });
       i++;
     }
     return out;
@@ -463,7 +483,7 @@ var CopyEngine = (function () {
           out += (j ? "\n" : "") + g.rows[j].join(" | ");
         }
       } else {
-        out += blockLine(g.b);
+        out += plainLine(g.b);
       }
       prev = t;
       if (t === "table") prev = "table";
@@ -655,6 +675,8 @@ function bodyHtml(blocks) { return CopyEngine.bodyHtml(blocks); }
 function bodyText(blocks) { return CopyEngine.bodyText(blocks); }
 /* ═════════ COPY-ENGINE v3 END ═════════ */
 
+
+
 /* ───────── 이 페이지의 복사 동작 ───────── */
 function copyPlain(text, okMsg){
   return CopyEngine.copyPlainText(text).then(function(ok){
@@ -713,7 +735,7 @@ function openManual(blocks){
   try { $("#manual").scrollTop = 0; } catch(e) {}
 }
 function closeManual(){ $("#manual").style.display = "none"; }
-function manualNode(rows){
+function tableNode(rows){
   var t = el("table", "tb");
   var thead = el("thead"), tr = el("tr");
   rows[0].forEach(function(c){ tr.appendChild(el("th", "", esc(c))); });
@@ -869,31 +891,14 @@ function renderPreview(d){
   }
 
   var firstH2 = true;
-  var bi = 0;
-  while(bi < d.blocks.length){
-    var b = d.blocks[bi];
-    (byAnchor[bi] || []).forEach(function(im){ body.appendChild(slot(im)); });
+  CopyEngine.groups(d.blocks).forEach(function(g){
+    (g.at || []).forEach(function(ai){ (byAnchor[ai] || []).forEach(function(im){ body.appendChild(slot(im)); }); });
+    if(g.t === "table"){ body.appendChild(tableNode(g.rows)); return; }
+    var b = g.b;
     if(b.t === "img"){
-      if(!(byAnchor[bi] || []).length && byName[b.n]) body.appendChild(slot(byName[b.n]));
-      bi++;
-      continue;
-    }
-    /* | 로 나눈 줄이 이어지면 진짜 표로 그린다(복사되는 HTML과 같은 모양) */
-    var rows = (b.t === "p" || b.t === "li") ? CopyEngine.pipeCells(b.text) : null;
-    if(rows){
-      var all = [rows];
-      var bj = bi + 1;
-      while(bj < d.blocks.length){
-        var nx = d.blocks[bj];
-        var r2 = (nx.t === "p" || nx.t === "li") ? CopyEngine.pipeCells(nx.text) : null;
-        if(!r2) break;
-        all.push(r2);
-        (byAnchor[bj] || []).forEach(function(im){ body.appendChild(slot(im)); });
-        bj++;
-      }
-      body.appendChild(manualNode(all));
-      bi = bj;
-      continue;
+      var here = byAnchor[g.at[0]] || [];
+      if(!here.length && byName[b.n]) body.appendChild(slot(byName[b.n]));
+      return;
     }
     var node;
     if(b.t === "p"){ node = el("p", "", esc(b.text)); }
@@ -906,8 +911,7 @@ function renderPreview(d){
     else if(b.t === "related"){ node = el("p", "related", esc(b.text)); }
     else { node = el("p", "", esc(b.text)); }
     body.appendChild(node);
-    bi++;
-  }
+  });
   (byAnchor[d.blocks.length] || []).forEach(function(im){ body.appendChild(slot(im)); });
   wrap.appendChild(body);
   return wrap;
