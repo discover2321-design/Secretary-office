@@ -319,7 +319,7 @@ var SPAN_STYLE = {
 };
 /* 사진 자리 블록 → 본문에 남기는 한 줄 (사진을 넣은 뒤 지우면 됨) */
 function blockLine(b){
-  if(b.t === "img") return "[사진 " + b.n + "] " + b.text + " — 여기에 사진 " + b.n + "을 넣고 이 줄은 지우세요";
+  if(b.t === "img") return "[사진 " + b.n + "] " + b.text + " — 여기에 사진을 넣고 이 줄은 지우세요";
   return b.text;
 }
 function formatInlineRich(text){
