@@ -149,6 +149,37 @@ h1{font-size:23px;line-height:1.32;margin:10px 0 4px;letter-spacing:-.5px}
 .video-hold{display:flex;align-items:center;gap:9px;background:#f7f7f8;border:1px dashed #d8dce1;border-radius:15px;
   padding:12px;color:#8b95a1;font-size:12px;font-weight:700;line-height:1.5;margin-top:11px}
 
+/* ── 본문 미리보기 표 ── */
+.pv-body table.tb{width:100%;border-collapse:collapse;margin:4px 0 18px;font-size:12.5px;line-height:1.55}
+.pv-body table.tb th{background:#eaf3fb;color:#0b4f8a;font-weight:800;border:1px solid #cbd5e1;padding:7px 8px;
+  text-align:left;vertical-align:top}
+.pv-body table.tb td{border:1px solid #cbd5e1;padding:7px 8px;color:#333d4b;text-align:left;vertical-align:top}
+.pv-body table.tb td.key{background:#f8fbfe;color:#0b4f8a;font-weight:800}
+
+/* ── 복사 상태 줄 ── */
+.copystate{font-size:11.5px;font-weight:700;line-height:1.5;margin:8px 2px 0;color:#5d6874;word-break:keep-all}
+.copystate.ok{color:#1f6b53}
+.copystate.warn{color:#a3552a}
+
+/* ── 직접 선택해서 복사 ── */
+.manual{position:fixed;inset:0;z-index:80;display:none;align-items:flex-end;justify-content:center;
+  background:rgba(20,32,42,.46)}
+.manual-card{width:100%;max-width:560px;background:#fffdf7;border-radius:18px 18px 0 0;padding:14px 14px calc(14px + env(safe-area-inset-bottom));
+  box-shadow:0 -18px 40px -24px rgba(0,0,0,.6);max-height:90vh;display:flex;flex-direction:column}
+.manual-head{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.manual-head b{font-size:15px}
+.manual-head button{margin-left:auto;border:0;background:#f2f3f5;color:#39424d;font-family:inherit;font-size:12px;
+  font-weight:800;padding:6px 11px;border-radius:9px;cursor:pointer}
+.manual-hint{font-size:11.8px;color:#6b7783;margin:0 0 8px;line-height:1.55;word-break:keep-all}
+.manual-hint b{color:#39424d}
+.manual-body{flex:1;overflow:auto;background:#fff;border:1px solid #e5e8ec;border-radius:12px;padding:11px 12px;
+  font-size:14px;line-height:1.7;color:#222;user-select:text;-webkit-user-select:text;min-height:120px;max-height:52vh;word-break:keep-all}
+.manual-body p{margin:0 0 12px}
+.manual-body table{border-collapse:collapse;width:100%;font-size:13px;margin:6px 0 16px}
+.manual-body th{background:#eaf3fb;color:#0b4f8a;border:1px solid #cbd5e1;padding:7px 8px;text-align:left}
+.manual-body td{border:1px solid #cbd5e1;padding:7px 8px;text-align:left;vertical-align:top}
+.manual-card .btn{margin-top:9px}
+
 /* ── 토스트 ── */
 .toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translate(-50%,14px);
   background:#1c2b38;color:#fff;font-size:13.5px;font-weight:800;padding:12px 18px;border-radius:999px;
@@ -201,6 +232,20 @@ h1{font-size:23px;line-height:1.32;margin:10px 0 4px;letter-spacing:-.5px}
   <button class="btn primary" id="barBtn" type="button">📋 서식 포함 본문 복사</button>
 </div></div>
 
+<div class="manual" id="manual">
+  <div class="manual-card">
+    <div class="manual-head">
+      <b>직접 선택해서 복사</b>
+      <button type="button" id="manualClose">닫기</button>
+    </div>
+    <p class="manual-hint">아래 본문을 <b>① 전체 선택</b>한 뒤, 화면에 뜨는 <b>복사</b>를 누르면
+      소제목·표 서식이 그대로 담깁니다. 붙여넣을 곳은 <b>크롬에서 연 네이버 글쓰기</b>가 가장 잘 받습니다.</p>
+    <div class="manual-body" id="manualBody" contenteditable="false"></div>
+    <button class="btn primary" type="button" id="manualSelect">① 전체 선택</button>
+    <button class="btn ghost" type="button" id="manualRetry">② 자동 복사 다시 시도</button>
+  </div>
+</div>
+
 <div class="toast" id="toast"></div>
 
 <script>
@@ -233,125 +278,456 @@ function safeName(s){
   return String(s).replace(/[\\/:*?"<>|\s]+/g, "-").slice(0, 60);
 }
 
-/* ───────── 복사 ───────── */
-function copyPlain(text, okMsg){
-  function done(ok){
-    if(ok) toast(okMsg || "복사됨!");
-    else toast("복사 실패 — 화면을 길게 눌러 복사해 주세요", true);
-  }
-  if(navigator.clipboard && navigator.clipboard.writeText){
-    navigator.clipboard.writeText(text).then(function(){ done(true); }, function(){ done(legacyPlain(text)); });
-  } else {
-    done(legacyPlain(text));
-  }
-}
-function legacyPlain(text){
-  var ta = document.createElement("textarea");
-  ta.value = text;
-  ta.setAttribute("readonly","");
-  ta.style.cssText = "position:fixed;top:0;left:-9999px;opacity:0";
-  document.body.appendChild(ta);
-  ta.select();
-  ta.setSelectionRange(0, text.length);
-  var ok = false;
-  try { ok = document.execCommand("copy"); } catch(e) { ok = false; }
-  document.body.removeChild(ta);
-  return ok;
-}
-function copyRich(html, plain, okMsg){
-  function fallback(){
-    var host = document.createElement("div");
-    host.contentEditable = "true";
-    host.innerHTML = html;
-    host.style.cssText = "position:fixed;top:0;left:-9999px;width:320px;background:#fff;font-size:15px;line-height:1.8";
-    document.body.appendChild(host);
-    var r = document.createRange();
-    r.selectNodeContents(host);
-    var sel = window.getSelection();
-    sel.removeAllRanges();
-    sel.addRange(r);
-    var ok = false;
-    try { ok = document.execCommand("copy"); } catch(e) { ok = false; }
-    sel.removeAllRanges();
-    document.body.removeChild(host);
-    if(ok) toast(okMsg || "본문이 복사됐어요. 에디터에 붙여넣으세요!");
-    else copyPlain(plain, "본문(순수 텍스트)이 복사됐어요");
-  }
-  if(navigator.clipboard && window.ClipboardItem && navigator.clipboard.write){
-    var fullHtml = '<!DOCTYPE html><html><head><meta charset="utf-8"></head><body><!--StartFragment-->' + html + '<!--EndFragment--></body></html>';
-    var item;
-    try {
-      item = new ClipboardItem({
-        "text/html": new Blob([fullHtml], {type:"text/html"}),
-        "text/plain": new Blob([plain], {type:"text/plain"})
-      });
-    } catch(e) { fallback(); return; }
-    navigator.clipboard.write([item]).then(function(){
-      toast(okMsg || "본문이 복사됐어요. 에디터에 붙여넣으세요!");
-    }, fallback);
-  } else {
-    fallback();
-  }
-}
+/* ═════════ COPY-ENGINE v3 START ═════════
+   본문 HTML(소제목·표·사진 자리)과 '서식 포함 복사'를 한 곳에 모은 코드.
+   이 파일이 원본이고, projects/blog-copy-src/apply_copy_engine.py 가
+   projects/secretary-office/blog-copy.html 과 projects/blog-copy-miniapp/index.html 에
+   같은 내용으로 넣는다. 두 페이지의 이 블록은 항상 같아야 한다(검사: apply_copy_engine.py --check).
+   ═══════════════════════════════════════ */
+var CopyEngine = (function () {
+  "use strict";
 
-/* ───────── 본문 HTML/텍스트 만들기 ───────── */
-var BLOCK_WRAP = {
-  h2:      "margin:28px 0 12px;line-height:1.45;",
-  subh:    "margin:24px 0 10px;line-height:1.5;",
-  p:       "margin:0 0 18px;line-height:1.85;",
-  li:      "margin:0 0 6px;line-height:1.8;",
-  q:       "margin:24px 0 7px;line-height:1.6;",
-  note:    "margin:8px 0 18px;line-height:1.8;background-color:#f6f7f9;padding:10px 12px;",
-  url:     "margin:0 0 16px;line-height:1.7;",
-  related: "margin:2px 0 16px;line-height:1.7;",
-  img:     "margin:4px 0 18px;line-height:1.7;"
-};
-var SPAN_STYLE = {
-  h2:      "font-size:19px;font-weight:700;color:#0b4f8a;background-color:#eaf3fb;",
-  subh:    "font-size:17px;font-weight:700;color:#1b6b53;background-color:#e8f6f0;",
-  p:       "font-size:15px;color:#222222;",
-  li:      "font-size:15px;color:#222222;",
-  q:       "font-size:15px;font-weight:700;color:#8a4b08;background-color:#fff6db;",
-  note:    "font-size:14.5px;color:#333d4b;",
-  url:     "font-size:15px;color:#0b5aa5;",
-  related: "font-size:14px;color:#555555;",
-  img:     "font-size:14px;font-weight:700;color:#8a6a2f;background-color:#fbf3df;"
-};
-/* 사진 자리 블록 → 본문에 남기는 한 줄 (사진을 넣은 뒤 지우면 됨) */
-function blockLine(b){
-  if(b.t === "img") return "[사진 " + b.n + "] " + b.text + " — 여기에 사진을 넣고 이 줄은 지우세요";
-  return b.text;
-}
-function formatInlineRich(text){
-  var s = esc(text);
-  s = s.replace(/==([^=]+)==/g, '<span style="background-color:#fff3b0;color:#111111;">$1</span>');
-  s = s.replace(/\*\*([^*]+)\*\*/g, '<span style="font-weight:700;color:#111111;"><b>$1</b></span>');
-  return s;
-}
-function bodyHtml(blocks){
-  return blocks.map(function(b){
-    var t = b.t || "p";
-    var pw = BLOCK_WRAP[t] || BLOCK_WRAP.p;
-    var ss = SPAN_STYLE[t] || SPAN_STYLE.p;
-    var inner = formatInlineRich(blockLine(b));
-    if(t === "h2" || t === "subh" || t === "q"){
-      inner = '<span style="' + ss + '"><b>' + inner + '</b></span>';
-    } else if(t === "url"){
-      inner = '<a href="' + esc(b.text) + '" style="color:#0b5aa5;text-decoration:underline;"><span style="' + ss + '">' + inner + '</span></a>';
-    } else {
-      inner = '<span style="' + ss + '">' + inner + '</span>';
+  /* ── 서식 값 ──
+     네이버 스마트에디터 ONE은 붙여넣은 HTML의 인라인 스타일을 살립니다.
+     그래서 색·크기·굵기를 CSS 클래스가 아니라 style 속성으로 직접 넣습니다. */
+  var WRAP = {
+    h2:      "margin:30px 0 12px;line-height:1.5;",
+    subh:    "margin:26px 0 10px;line-height:1.5;",
+    p:       "margin:0 0 18px;line-height:1.85;",
+    li:      "margin:0 0 7px;line-height:1.8;",
+    q:       "margin:24px 0 7px;line-height:1.6;",
+    note:    "margin:10px 0 20px;line-height:1.8;background-color:#f6f7f9;padding:12px 14px;",
+    url:     "margin:0 0 16px;line-height:1.7;",
+    related: "margin:2px 0 18px;line-height:1.7;",
+    img:     "margin:6px 0 20px;line-height:1.7;"
+  };
+  var INNER = {
+    h2:      "font-size:19px;font-weight:700;color:#0b4f8a;background-color:#eaf3fb;",
+    subh:    "font-size:17px;font-weight:700;color:#1b6b53;background-color:#e8f6f0;",
+    p:       "font-size:15px;color:#222222;",
+    li:      "font-size:15px;color:#222222;",
+    q:       "font-size:15px;font-weight:700;color:#8a4b08;background-color:#fff6db;",
+    note:    "font-size:14.5px;color:#333d4b;",
+    url:     "font-size:15px;color:#0b5aa5;",
+    related: "font-size:14px;color:#555555;",
+    img:     "font-size:14px;font-weight:700;color:#8a6a2f;background-color:#fbf3df;border:1px dashed #dcc9a1;padding:6px 10px;display:inline-block;"
+  };
+  var TB = {
+    table: "border-collapse:collapse;width:100%;margin:6px 0 22px;font-size:15px;line-height:1.6;border:1px solid #cbd5e1;",
+    th:    "border:1px solid #cbd5e1;background-color:#eaf3fb;color:#0b4f8a;font-size:15px;font-weight:700;padding:8px 10px;text-align:left;vertical-align:top;",
+    key:   "border:1px solid #cbd5e1;background-color:#f8fbfe;color:#0b4f8a;font-size:15px;font-weight:700;padding:8px 10px;text-align:left;vertical-align:top;",
+    td:    "border:1px solid #cbd5e1;color:#222222;font-size:15px;padding:8px 10px;text-align:left;vertical-align:top;"
+  };
+
+  function esc(s) {
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  /* ── 사진 자리: 복사본에 남겨 두고 사진을 넣은 뒤 지우는 한 줄 ── */
+  function blockLine(b) {
+    if (b.t === "img") return "[사진 " + b.n + "] " + b.text + " — 여기에 사진을 넣고 이 줄은 지우세요";
+    return b.text == null ? "" : b.text;
+  }
+
+  function formatInline(text) {
+    var s = esc(text);
+    s = s.replace(/==([^=]+)==/g, '<span style="background-color:#fff3b0;color:#111111;">$1</span>');
+    s = s.replace(/\*\*([^*]+)\*\*/g, '<span style="font-weight:700;color:#111111;">$1</span>');
+    return s;
+  }
+
+  /* ── 표 ──
+     블록에 "구분 | 내용" 처럼 | 로 나눈 줄이 이어지면 하나의 표로 묶는다.
+     첫 줄은 머리행(th), 나머지는 값(td). {t:"table", head:[], rows:[[]]} 도 받는다. */
+  function pipeCells(text) {
+    if (typeof text !== "string" || text.indexOf("|") < 0) return null;
+    var raw = text.split("|");
+    if (raw.length < 2) return null;
+    var cells = [], i;
+    for (i = 0; i < raw.length; i++) {
+      var c = raw[i].replace(/^\s+|\s+$/g, "");
+      if (!c) return null;             // 빈 칸이 있으면 표가 아니라 문장으로 본다
+      if (c.length > 90) return null;  // 너무 긴 줄은 표로 만들지 않는다
+      cells.push(c);
     }
-    return '<p style="' + pw + '">' + inner + '</p>';
-  }).join("\n");
-}
-function bodyText(blocks){
-  var out = "", prev = null;
-  blocks.forEach(function(b){
-    if(prev !== null) out += (prev === "li" && b.t === "li") ? "\n" : "\n\n";
-    out += blockLine(b);
-    prev = b.t;
+    return cells;
+  }
+  function blockRows(b) {
+    if (b && b.t === "table" && b.rows && b.rows.length) {
+      var rows = [];
+      if (b.head && b.head.length) rows.push(b.head);
+      for (var i = 0; i < b.rows.length; i++) rows.push(b.rows[i]);
+      return rows;
+    }
+    return pipeCells(b && b.text);
+  }
+  function isRowBlock(b) {
+    if (!b) return false;
+    if (b.t === "table") return true;
+    return b.t === "p" || b.t === "li" || b.t === undefined || b.t === null;
+  }
+
+  /* 블록 배열 → [{t:"table", rows:[[..]]} | {t:"p", b:블록}] */
+  function groups(blocks) {
+    var out = [], i = 0, list = blocks || [];
+    while (i < list.length) {
+      var rows = isRowBlock(list[i]) ? blockRows(list[i]) : null;
+      if (rows) {
+        var all = [rows];
+        i++;
+        while (i < list.length) {
+          var next = isRowBlock(list[i]) ? blockRows(list[i]) : null;
+          if (!next) break;
+          all.push(next);
+          i++;
+        }
+        out.push({ t: "table", rows: all });
+        continue;
+      }
+      out.push({ t: (list[i].t || "p"), b: list[i] });
+      i++;
+    }
+    return out;
+  }
+
+  /* 표의 칸 수를 머리행에 맞춘다 */
+  function normRows(rows) {
+    var col = 1, i, j;
+    for (i = 0; i < rows.length; i++) col = Math.max(col, rows[i].length);
+    var out = [];
+    for (i = 0; i < rows.length; i++) {
+      var r = rows[i].slice(0);
+      while (r.length < col) r.push("");
+      out.push(r);
+    }
+    return out;
+  }
+
+  function tableHtml(rows) {
+    rows = normRows(rows || []);
+    var head = rows[0] || [], body = rows.slice(1);
+    var col = head.length, h = '<table style="' + TB.table + '">';
+    h += '<thead><tr>';
+    for (var c = 0; c < col; c++) {
+      h += '<th style="' + TB.th + '">' + formatInline(head[c]) + '</th>';
+    }
+    h += '</tr></thead>';
+    if (body.length) {
+      h += '<tbody>';
+      for (var i = 0; i < body.length; i++) {
+        h += '<tr>';
+        for (var j = 0; j < col; j++) {
+          h += '<td style="' + (j === 0 ? TB.key : TB.td) + '">' + formatInline(body[i][j]) + '</td>';
+        }
+        h += '</tr>';
+      }
+      h += '</tbody>';
+    }
+    return h + '</table>';
+  }
+
+  /* ── 본문 HTML (복사되는 실제 내용) ── */
+  function bodyHtml(blocks) {
+    var gs = groups(blocks), out = [], i;
+    for (i = 0; i < gs.length; i++) {
+      var g = gs[i];
+      if (g.t === "table") { out.push(tableHtml(g.rows)); continue; }
+      var b = g.b, t = b.t || "p";
+      var wrap = WRAP[t] || WRAP.p;
+      var inner = INNER[t] || INNER.p;
+      var text = formatInline(blockLine(b));
+      if (t === "h2" || t === "subh" || t === "q") {
+        text = '<span style="' + inner + '"><b>' + text + '</b></span>';
+      } else if (t === "url") {
+        var href = esc(String(b.text || "").replace(/^\s+|\s+$/g, ""));
+        text = '<a href="' + href + '" style="color:#0b5aa5;text-decoration:underline;"><span style="' + inner + '">' + text + '</span></a>';
+      } else {
+        text = '<span style="' + inner + '">' + text + '</span>';
+      }
+      out.push('<p style="' + wrap + '">' + text + '</p>');
+    }
+    return out.join("\n");
+  }
+
+  /* ── 본문 순수 텍스트 (서식 없이) ── */
+  function bodyText(blocks) {
+    var gs = groups(blocks), out = "", prev = null, i, j;
+    for (i = 0; i < gs.length; i++) {
+      var g = gs[i];
+      var t = g.t;
+      if (prev !== null) out += (prev === "li" && t === "li") ? "\n" : "\n\n";
+      if (t === "table") {
+        for (j = 0; j < g.rows.length; j++) {
+          out += (j ? "\n" : "") + g.rows[j].join(" | ");
+        }
+      } else {
+        out += blockLine(g.b);
+      }
+      prev = t;
+      if (t === "table") prev = "table";
+    }
+    return out + "\n";
+  }
+
+  /* 상태 문구용 개수 */
+  function counts(blocks) {
+    var gs = groups(blocks || []), r = { tables: 0, h2: 0, subh: 0, faq: 0, photos: 0, chars: 0 };
+    for (var i = 0; i < gs.length; i++) {
+      var g = gs[i];
+      if (g.t === "table") { r.tables++; continue; }
+      if (g.t === "h2") r.h2++;
+      else if (g.t === "subh") r.subh++;
+      else if (g.t === "q") r.faq++;
+      else if (g.t === "img") r.photos++;
+    }
+    r.chars = bodyText(blocks).replace(/\s/g, "").length;
+    return r;
+  }
+
+  /* ═════════ 복사 ═════════ */
+
+  function richFragment(html) {
+    return '<!DOCTYPE html><html><head><meta charset="utf-8"></head><body>' +
+      '<!--StartFragment-->' + html + '<!--EndFragment--></body></html>';
+  }
+
+  /* 1) execCommand('copy') + copy 이벤트에 HTML 직접 넣기.
+     웹뷰에서도, 크롬에서도 가장 잘 됩니다. 클립보드 권한 창이 뜨지 않습니다. */
+  function execRich(html, plain) {
+    var host = document.createElement("div");
+    host.setAttribute("contenteditable", "true");
+    host.innerHTML = html;
+    /* 화면 맨 위에 거의 안 보이게 띄워 둔다(오프스크린 left:-9999px 은 일부 웹뷰에서 선택이 비어 버림) */
+    host.style.cssText = "position:fixed;left:0;top:0;width:480px;max-width:100vw;max-height:70vh;" +
+      "overflow:hidden;opacity:0.02;pointer-events:none;z-index:2147483646;" +
+      "background-color:#ffffff;color:#111111;font-family:Pretendard,system-ui,sans-serif;" +
+      "font-size:15px;line-height:1.7;user-select:text;-webkit-user-select:text;-webkit-touch-callout:none;";
+    document.body.appendChild(host);
+    var sel = null, saved = null;
+    try { sel = window.getSelection(); } catch (e) { sel = null; }
+    if (sel && sel.rangeCount) { try { saved = sel.getRangeAt(0).cloneRange(); } catch (e) { saved = null; } }
+    function onCopy(e) {
+      try {
+        if (!e.clipboardData) return;
+        e.clipboardData.setData("text/html", richFragment(html));
+        e.clipboardData.setData("text/plain", plain);
+        e.preventDefault();
+      } catch (err) {}
+    }
+    var ok = false;
+    try {
+      var range = document.createRange();
+      range.selectNodeContents(host);
+      if (sel) { sel.removeAllRanges(); sel.addRange(range); }
+      document.addEventListener("copy", onCopy, true);
+      ok = document.execCommand("copy");
+    } catch (e) { ok = false; }
+    document.removeEventListener("copy", onCopy, true);
+    if (sel) {
+      try { sel.removeAllRanges(); if (saved) sel.addRange(saved); } catch (e) {}
+    }
+    if (host.parentNode) host.parentNode.removeChild(host);
+    return !!ok;
+  }
+
+  /* 2) 최신 비동기 클립보드 API (Chrome·일부 웹뷰에서만 허용됨) */
+  function asyncRich(html, plain) {
+    return new Promise(function (resolve) {
+      if (!(navigator.clipboard && window.ClipboardItem && navigator.clipboard.write)) {
+        resolve(false);
+        return;
+      }
+      var settled = false;
+      var timer = setTimeout(function () { if (!settled) { settled = true; resolve(false); } }, 1500);
+      function finish(v) { if (settled) return; settled = true; clearTimeout(timer); resolve(v); }
+      try {
+        var item = new ClipboardItem({
+          "text/html": new Blob([richFragment(html)], { type: "text/html" }),
+          "text/plain": new Blob([plain], { type: "text/plain" })
+        });
+        navigator.clipboard.write([item]).then(function () { finish(true); }, function () { finish(false); });
+      } catch (e) { finish(false); }
+    });
+  }
+
+  /* 3) 서식 없는 글자만 (제목·태그·클립 설명용) */
+  function legacyPlain(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.cssText = "position:fixed;top:0;left:0;width:1px;height:1px;opacity:0.01;border:0;padding:0;z-index:-1";
+    document.body.appendChild(ta);
+    try { ta.select(); ta.setSelectionRange(0, text.length); } catch (e) {}
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    if (ta.parentNode) ta.parentNode.removeChild(ta);
+    return ok;
+  }
+  function copyPlainText(text) {
+    return new Promise(function (resolve) {
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () { resolve(true); }, function () {
+            resolve(legacyPlain(text));
+          });
+          return;
+        }
+      } catch (e) {}
+      resolve(legacyPlain(text));
+    });
+  }
+
+  /* 서식 포함 복사. 결과: {ok:bool, how:"exec"|"async"|"none"} */
+  function copyRich(html, plain) {
+    return new Promise(function (resolve) {
+      var byExec = execRich(html, plain);
+      if (byExec) { resolve({ ok: true, how: "exec" }); return; }
+      asyncRich(html, plain).then(function (ok) {
+        resolve({ ok: !!ok, how: ok ? "async" : "none" });
+      }, function () { resolve({ ok: false, how: "none" }); });
+    });
+  }
+
+  /* 클립보드에 실제로 text/html 이 들어갔는지 되읽어 본다(사용자가 '서식 확인'을 누를 때만).
+     → 서식이 있으면 HTML 문자열, 글자만 있으면 "", 권한이 없어 못 읽으면 null */
+  function readClipboardHtml() {
+    return new Promise(function (resolve) {
+      if (!(navigator.clipboard && navigator.clipboard.read)) { resolve(null); return; }
+      var settled = false;
+      var timer = setTimeout(function () { if (!settled) { settled = true; resolve(null); } }, 1800);
+      function done(v) { if (settled) return; settled = true; clearTimeout(timer); resolve(v); }
+      try {
+        navigator.clipboard.read().then(function (items) {
+          if (!items || !items.length) { done(""); return; }
+          for (var i = 0; i < items.length; i++) {
+            var types = items[i].types || [];
+            if (types.indexOf("text/html") >= 0) {
+              items[i].getType("text/html").then(function (blob) {
+                return blob.text();
+              }).then(function (txt) { done(txt || ""); }, function () { done(null); });
+              return;
+            }
+          }
+          done("");
+        }, function () { done(null); });
+      } catch (e) { done(null); }
+    });
+  }
+  function looksRich(s) {
+    if (!s || s.indexOf("<") < 0) return false;
+    return /<table|<span|<p[\s>]|style=|font-size|color/i.test(s);
+  }
+
+  /* 직접 선택 복사용: 요소 내용을 선택해 준다(길게 눌러 '복사'를 누르면 서식이 살아남) */
+  function selectElement(node) {
+    if (!node) return false;
+    try {
+      var range = document.createRange();
+      range.selectNodeContents(node);
+      var sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+      if (node.scrollIntoView) node.scrollIntoView({ block: "center" });
+      return true;
+    } catch (e) { return false; }
+  }
+
+  return {
+    esc: esc,
+    blockLine: blockLine,
+    groups: groups,
+    pipeCells: pipeCells,
+    tableHtml: tableHtml,
+    bodyHtml: bodyHtml,
+    bodyText: bodyText,
+    counts: counts,
+    richFragment: richFragment,
+    copyRich: copyRich,
+    copyPlainText: copyPlainText,
+    readClipboardHtml: readClipboardHtml,
+    looksRich: looksRich,
+    selectElement: selectElement
+  };
+})();
+function bodyHtml(blocks) { return CopyEngine.bodyHtml(blocks); }
+function bodyText(blocks) { return CopyEngine.bodyText(blocks); }
+/* ═════════ COPY-ENGINE v3 END ═════════ */
+
+/* ───────── 이 페이지의 복사 동작 ───────── */
+function copyPlain(text, okMsg){
+  return CopyEngine.copyPlainText(text).then(function(ok){
+    if(ok) toast(okMsg || "복사됨!");
+    else toast("복사 실패 — 미리보기를 길게 눌러 복사해 주세요", true);
+    return ok;
   });
-  return out + "\n";
+}
+var MANUAL_BLOCKS = null;
+function copyState(msg, kind){
+  var n = $("#copyState");
+  if(!n) return;
+  n.textContent = msg || "";
+  n.className = "copystate" + (kind ? " " + kind : "");
+}
+function copyBodyRich(blocks, okMsg){
+  var c = CopyEngine.counts(blocks);
+  var html = bodyHtml(blocks), plain = bodyText(blocks);
+  MANUAL_BLOCKS = blocks;
+  copyState("복사 중…");
+  return CopyEngine.copyRich(html, plain).then(function(res){
+    if(res.ok){
+      var detail = "소제목 " + c.h2 + " · 표 " + c.tables + " · 사진자리 " + c.photos + "개";
+      toast(okMsg || "본문이 복사됐어요 — 서식 포함(" + detail + ")");
+      copyState("✓ 서식 포함으로 복사됨 — " + detail, "ok");
+      return true;
+    }
+    copyState("자동 복사가 막혔어요 — 아래 '직접 선택해서 복사'를 써 주세요", "warn");
+    openManual(blocks);
+    return false;
+  }, function(){
+    copyState("자동 복사가 막혔어요 — 아래 '직접 선택해서 복사'를 써 주세요", "warn");
+    openManual(blocks);
+    return false;
+  });
+}
+function verifyCopy(){
+  copyState("클립보드를 확인하는 중…");
+  CopyEngine.readClipboardHtml().then(function(back){
+    if(back === null){
+      copyState("이 화면에서는 확인이 막혀 있어요 — 에디터에 붙여넣고 소제목 색만 보면 됩니다");
+      return;
+    }
+    if(CopyEngine.looksRich(back)){
+      copyState("✓ 방금 복사한 내용에 서식이 들어 있습니다(HTML)", "ok");
+    } else {
+      copyState("글자만 복사됐어요 — 아래 '직접 선택해서 복사'로 다시 해 주세요", "warn");
+    }
+  });
+}
+function openManual(blocks){
+  MANUAL_BLOCKS = blocks || MANUAL_BLOCKS;
+  var body = $("#manualBody");
+  body.innerHTML = bodyHtml(MANUAL_BLOCKS || []);
+  $("#manual").style.display = "flex";
+  try { $("#manual").scrollTop = 0; } catch(e) {}
+}
+function closeManual(){ $("#manual").style.display = "none"; }
+function manualNode(rows){
+  var t = el("table", "tb");
+  var thead = el("thead"), tr = el("tr");
+  rows[0].forEach(function(c){ tr.appendChild(el("th", "", esc(c))); });
+  thead.appendChild(tr); t.appendChild(thead);
+  if(rows.length > 1){
+    var tb = el("tbody");
+    rows.slice(1).forEach(function(r){
+      var tr2 = el("tr");
+      r.forEach(function(c, ci){ tr2.appendChild(el("td", ci === 0 ? "key" : "", esc(c))); });
+      tb.appendChild(tr2);
+    });
+    t.appendChild(tb);
+  }
+  return t;
 }
 
 /* ───────── 블로그 탭 ───────── */
@@ -412,20 +788,27 @@ function renderBlog(d){
 
   /* 3. 본문 */
   var c3 = el("section", "card");
-  c3.appendChild(el("div", "chead", '<span class="num">3</span><h2>본문</h2><span class="tag">소제목 서식 포함</span>'));
+  c3.appendChild(el("div", "chead", '<span class="num">3</span><h2>본문</h2><span class="tag">소제목·표 서식 포함</span>'));
   var bh = el("button", "btn primary", "✍️ 서식 포함 본문 복사");
   bh.type = "button";
-  bh.addEventListener("click", function(){
-    copyRich(bodyHtml(d.blocks), bodyText(d.blocks), "본문이 복사됐어요. 네이버 에디터에 붙여넣으세요!");
-  });
+  bh.addEventListener("click", function(){ copyBodyRich(d.blocks, "본문이 복사됐어요. 네이버 글쓰기에 붙여넣으세요!"); });
   c3.appendChild(bh);
+  var bm = el("button", "btn violet", "🎯 직접 선택해서 복사 (안 될 때)");
+  bm.type = "button";
+  bm.addEventListener("click", function(){ openManual(d.blocks); });
+  c3.appendChild(bm);
+  var bv = el("button", "btn ghost", "🔎 방금 복사한 것에 서식이 들었는지 확인");
+  bv.type = "button";
+  bv.addEventListener("click", verifyCopy);
+  c3.appendChild(bv);
   var bt = el("button", "btn ghost", "🅰 순수 텍스트 복사 (서식 없이)");
   bt.type = "button";
   bt.addEventListener("click", function(){ copyPlain(bodyText(d.blocks), "본문 텍스트가 복사됐어요!"); });
   c3.appendChild(bt);
+  c3.appendChild(el("p", "copystate", "")).id = "copyState";
   c3.appendChild(el("p", "hint",
-    "붙여넣은 뒤 <b>【1】~【4】</b> 소제목이 19px 굵게·남색으로 들어갔는지 한 번만 확인해 주세요. " +
-    "색이 빠지면 순수 텍스트로 붙여넣고 소제목만 직접 서식을 주면 됩니다."));
+    "붙여넣은 뒤 <b>【1】~【4】</b> 소제목이 19px 굵게·남색으로, 표가 <b>테두리 있는 표</b>로 들어갔는지 한 번만 확인해 주세요. " +
+    "네이버 <b>앱 글쓰기</b>가 붙여넣은 서식을 지우면, <b>크롬에서 blog.naver.com 글쓰기</b>로 붙여넣으면 표·소제목이 그대로 들어갑니다."));
   c3.appendChild(renderPreview(d));
   pane.appendChild(c3);
 
@@ -486,14 +869,32 @@ function renderPreview(d){
   }
 
   var firstH2 = true;
-  d.blocks.forEach(function(b, i){
-    var here = byAnchor[i] || [];
-    here.forEach(function(im){ body.appendChild(slot(im)); });
+  var bi = 0;
+  while(bi < d.blocks.length){
+    var b = d.blocks[bi];
+    (byAnchor[bi] || []).forEach(function(im){ body.appendChild(slot(im)); });
     if(b.t === "img"){
-      if(!here.length && byName[b.n]) body.appendChild(slot(byName[b.n]));
-      return;
+      if(!(byAnchor[bi] || []).length && byName[b.n]) body.appendChild(slot(byName[b.n]));
+      bi++;
+      continue;
     }
-    var cls = b.t;
+    /* | 로 나눈 줄이 이어지면 진짜 표로 그린다(복사되는 HTML과 같은 모양) */
+    var rows = (b.t === "p" || b.t === "li") ? CopyEngine.pipeCells(b.text) : null;
+    if(rows){
+      var all = [rows];
+      var bj = bi + 1;
+      while(bj < d.blocks.length){
+        var nx = d.blocks[bj];
+        var r2 = (nx.t === "p" || nx.t === "li") ? CopyEngine.pipeCells(nx.text) : null;
+        if(!r2) break;
+        all.push(r2);
+        (byAnchor[bj] || []).forEach(function(im){ body.appendChild(slot(im)); });
+        bj++;
+      }
+      body.appendChild(manualNode(all));
+      bi = bj;
+      continue;
+    }
     var node;
     if(b.t === "p"){ node = el("p", "", esc(b.text)); }
     else if(b.t === "li"){ node = el("p", "li", esc(b.text)); }
@@ -505,7 +906,8 @@ function renderPreview(d){
     else if(b.t === "related"){ node = el("p", "related", esc(b.text)); }
     else { node = el("p", "", esc(b.text)); }
     body.appendChild(node);
-  });
+    bi++;
+  }
   (byAnchor[d.blocks.length] || []).forEach(function(im){ body.appendChild(slot(im)); });
   wrap.appendChild(body);
   return wrap;
@@ -680,10 +1082,30 @@ document.querySelectorAll(".tabs button").forEach(function(b){
 $("#barBtn").addEventListener("click", function(){
   if(!DATA) return;
   if(TAB === "blog"){
-    copyRich(bodyHtml(DATA.blocks), bodyText(DATA.blocks), "본문이 복사됐어요. 에디터에 붙여넣으세요!");
+    copyBodyRich(DATA.blocks, "본문이 복사됐어요. 네이버 글쓰기에 붙여넣으세요!");
   } else if(DATA.clip && DATA.clip.items && DATA.clip.items.length){
     copyPlain(DATA.clip.items[0].desc, "클립 1편 설명이 복사됐어요!");
   }
+});
+
+/* 직접 선택 패널 */
+$("#manualClose").addEventListener("click", closeManual);
+$("#manual").addEventListener("click", function(e){ if(e.target === this) closeManual(); });
+$("#manualSelect").addEventListener("click", function(){
+  if(CopyEngine.selectElement($("#manualBody"))) toast("본문이 선택됐어요 — 위에 뜬 '복사'를 눌러 주세요");
+  else toast("선택하지 못했어요 — 본문을 길게 눌러 직접 선택해 주세요", true);
+});
+$("#manualRetry").addEventListener("click", function(){
+  if(!MANUAL_BLOCKS) return;
+  CopyEngine.copyRich(bodyHtml(MANUAL_BLOCKS), bodyText(MANUAL_BLOCKS)).then(function(res){
+    if(res.ok){
+      toast("자동 복사에 성공했어요 — 붙여넣어 보세요");
+      copyState("✓ 서식 포함으로 복사됨", "ok");
+      closeManual();
+    } else {
+      toast("아직 막혀 있어요 — ① 전체 선택 후 복사해 주세요", true);
+    }
+  });
 });
 
 /* ───────── 데이터 로드 ───────── */
